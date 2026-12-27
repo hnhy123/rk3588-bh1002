@@ -28,6 +28,10 @@
 
 ## 编译内核 dtb
 
+> 完整源码可直接取 Release 附件 `linux-7.3.6-bh1002.tar.xz`（已含 BH1002 dts 与 Makefile 条目）；
+> 或对上游 7.3.6 源码应用 `patches/linux-7.3.6-bh1002.patch`。
+> Release：https://github.com/hnhy123/rk3588-bh1002/releases/tag/v26.11.3-bh1002
+
 ```bash
 # 需要先准备 Linux 7.3.6 源码树（见 kernel-7.3/README.md）
 cd kernel-7.3
@@ -46,6 +50,9 @@ ssh root@<板子IP> 'reboot'
 > 改动 DTB 前建议备份：`cp rk3588-bh1002.dtb rk3588-bh1002.dtb.bak`。
 
 ## 编译 U-Boot
+
+> 完整源码可直接取 Release 附件 `u-boot-2026.07-bh1002.tar.xz`（已含 BH1002 defconfig/DTS/dtsi）；
+> 或对上游 v2026.07 源码应用 `patches/u-boot-2026.07-bh1002.patch`。
 
 ```bash
 cd u-boot-2026.07

@@ -1,5 +1,7 @@
 # BH1002（RK3588）Armbian 主线化移植
 
+简体中文 | [English](README.en.md)（`en` 分支为英文入口）
+
 本仓库保存一台 **BH1002 / RK3588 电视盒**（8GB LPDDR4X + 128GB eMMC，无屏无触摸）的 Linux 主线化移植成果：
 从原厂 Android 12（vendor 5.10 内核）提取的 runtime 设备树与硬件资料、Linux 7.3.6 主线板级设备树、
 U-Boot 2026.07 板级文件、Armbian rootfs 定制层与整包镜像制作说明，以及完整的排障记录。
@@ -17,12 +19,29 @@ U-Boot 2026.07 板级文件、Armbian rootfs 定制层与整包镜像制作说�
 | `kernel-7.3/` | Linux 7.3.6 主线板级设备树 `rk3588-bh1002.dts`（含 dtb）、内核配置、dtb 构建说明与脚本 |
 | `u-boot-2026.07/` | 主线 U-Boot 2026.07（commit `ece349a`）的 BH1002 板级 dts/defconfig、构建脚本与说明 |
 | `armbian/` | BH1002 的 Armbian 26.11.3 (resolute) rootfs 修改说明、整包固件镜像制作与内容清单 |
+| `patches/` | Linux 7.3.6 / U-Boot v2026.07 的 BH1002 板级 git-format 补丁 |
 | `docs/` | 硬件清单、分区表、启动链分析、runtime DTS 分析、移植指南、really 参考机对照等 |
 | `reports/` | 原厂 Android 运行态抓取的 dmesg/getprop/logcat/sysfs 快照 |
 | `scripts/` | 运行时资料抓取脚本（Android 侧 / 主机侧） |
 
-> 大文件不入库：内核/U-Boot 完整源码树、rootfs 镜像、整包固件 img、原厂分区备份等体积过大，
+> 大文件不入库：内核/U-Boot 完整源码见 [Releases](#releases)，rootfs 镜像与整包固件 img、原厂分区备份等
 > 见 [docs/CURATION.md](docs/CURATION.md) 的说明与获取方式。
+
+## Releases
+
+完整源码 tarball（已含 BH1002 板级文件，可直接编译）与补丁挂在 Releases：
+
+**https://github.com/hnhy123/rk3588-bh1002/releases/tag/v26.11.3-bh1002**
+
+| 附件 | 说明 |
+| --- | --- |
+| `linux-7.3.6-bh1002.tar.xz` | Linux 7.3.6 完整源码树 + `rk3588-bh1002.dts` + Makefile 条目（161 MB） |
+| `u-boot-2026.07-bh1002.tar.xz` | U-Boot v2026.07 完整源码树 + BH1002 defconfig / DTS / u-boot dtsi（29 MB） |
+| `linux-7.3.6-bh1002.patch` | Linux 7.3.6 独立 git-format 补丁（同 [`patches/`](patches/)） |
+| `u-boot-2026.07-bh1002.patch` | U-Boot v2026.07 独立 git-format 补丁（同 [`patches/`](patches/)） |
+
+补丁可对上游原版源码 `git apply` / `patch -p1`；tarball 已内置板级文件，解压后直接用
+[`kernel-7.3/build-dtb.sh`](kernel-7.3/build-dtb.sh) / [`u-boot-2026.07/build.sh`](u-boot-2026.07/build.sh) 编译。
 
 ## 板级硬件
 
