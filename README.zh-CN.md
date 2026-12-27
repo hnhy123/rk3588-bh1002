@@ -11,6 +11,13 @@ U-Boot 2026.07 板级文件、Armbian rootfs 定制层与整包镜像制作说�
 - 完整移植/排障史：[docs/PORTING-HISTORY.md](docs/PORTING-HISTORY.md)
 - 这个仓库是怎么整理出来的：[docs/CURATION.md](docs/CURATION.md)
 
+## AI 辅助移植下一块板
+
+- **移植手册**：[docs/PORTING-PLAYBOOK.md](docs/PORTING-PLAYBOOK.md)
+- **板级差异表模板**：[docs/BOARD-DELTA-TEMPLATE.md](docs/BOARD-DELTA-TEMPLATE.md)
+- **AI 任务提示词**：[docs/AI-PORTING-PROMPT.md](docs/AI-PORTING-PROMPT.md)
+- **DTS 对比工具**：[`scripts/compare-runtime-dts.py`](scripts/compare-runtime-dts.py)
+
 ## 目录
 
 | 目录 | 内容 |

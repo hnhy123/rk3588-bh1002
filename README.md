@@ -16,6 +16,15 @@ full-image build notes, and the complete troubleshooting history.
 > This is the `en` branch: the entry README is in English (Chinese version in
 > `README.zh-CN.md`). Detailed documents under `docs/` remain in Simplified Chinese.
 
+## AI-assisted porting kit (for another RK3588 board)
+
+- **Playbook**: [docs/en/PORTING-PLAYBOOK.md](docs/en/PORTING-PLAYBOOK.md)
+- **Delta template**: [docs/en/BOARD-DELTA-TEMPLATE.md](docs/en/BOARD-DELTA-TEMPLATE.md)
+- **Prompt template**: [docs/en/AI-PORTING-PROMPT.md](docs/en/AI-PORTING-PROMPT.md)
+- **DTS diff tool**: [`scripts/compare-runtime-dts.py`](scripts/compare-runtime-dts.py)
+
+> Rule: this repo is the BH1002 reference baseline; target values without evidence must be marked UNKNOWN.
+
 ## Releases
 
 Full source archives (patched with the BH1002 board files) and clean patch sets
