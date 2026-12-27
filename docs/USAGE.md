@@ -13,6 +13,7 @@
 | 刷写 / 救砖 / 回滚 | 本文"刷写"与"救砖" |
 | 看排障历史 | [PORTING-HISTORY.md](PORTING-HISTORY.md) |
 | 做整包 Armbian 固件 img | [armbian/README.md](../armbian/README.md) |
+| 移植另一块 RK3588 板 | [PORTING-PLAYBOOK.md](PORTING-PLAYBOOK.md)、[BOARD-DELTA-TEMPLATE.md](BOARD-DELTA-TEMPLATE.md)、[AI-PORTING-PROMPT.md](AI-PORTING-PROMPT.md) |
 | 原厂整包恢复 | 本文"原厂备份" |
 
 ## 硬件准备

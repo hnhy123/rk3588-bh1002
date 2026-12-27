@@ -16,6 +16,17 @@ full-image build notes, and the complete troubleshooting history.
 > Most detailed documents under `docs/` are written in Simplified Chinese; this
 > README and the `en` branch give the English overview.
 
+## AI-assisted porting kit (for another RK3588 board)
+
+- **Playbook**: [docs/en/PORTING-PLAYBOOK.md](docs/en/PORTING-PLAYBOOK.md) — evidence capture, DTS diff, kernel/U-Boot changes, verification, rollback
+- **Delta template**: [docs/en/BOARD-DELTA-TEMPLATE.md](docs/en/BOARD-DELTA-TEMPLATE.md)
+- **Prompt template**: [docs/en/AI-PORTING-PROMPT.md](docs/en/AI-PORTING-PROMPT.md)
+- **DTS diff tool**: [`scripts/compare-runtime-dts.py`](scripts/compare-runtime-dts.py) — structural diff of two runtime DTS files with phandle resolution
+- Chinese versions: [docs/PORTING-PLAYBOOK.md](docs/PORTING-PLAYBOOK.md), [docs/BOARD-DELTA-TEMPLATE.md](docs/BOARD-DELTA-TEMPLATE.md), [docs/AI-PORTING-PROMPT.md](docs/AI-PORTING-PROMPT.md)
+
+> Rule: this repo is the BH1002 reference baseline. Any target GPIO/PHY/power/reset/lane
+> value without target-board evidence must be marked UNKNOWN — never guessed.
+
 ## Releases
 
 Full source archives (patched with the BH1002 board files) and clean patch sets

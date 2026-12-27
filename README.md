@@ -11,6 +11,16 @@ U-Boot 2026.07 板级文件、Armbian rootfs 定制层与整包镜像制作说�
 - 完整移植/排障史：[docs/PORTING-HISTORY.md](docs/PORTING-HISTORY.md)
 - 这个仓库是怎么整理出来的：[docs/CURATION.md](docs/CURATION.md)
 
+## AI 辅助移植下一块板
+
+- **移植手册**：[docs/PORTING-PLAYBOOK.md](docs/PORTING-PLAYBOOK.md) — 取证、DTS 差异、内核/U-Boot 改造、验证、回退
+- **板级差异表模板**：[docs/BOARD-DELTA-TEMPLATE.md](docs/BOARD-DELTA-TEMPLATE.md) — 逐项证据化记录目标板与参考基线差异
+- **AI 任务提示词**：[docs/AI-PORTING-PROMPT.md](docs/AI-PORTING-PROMPT.md) — 直接复制填空使用
+- **DTS 对比工具**：[`scripts/compare-runtime-dts.py`](scripts/compare-runtime-dts.py) — 两份 runtime DTS 结构化 diff（解析 phandle）
+- 英文版：[docs/en/PORTING-PLAYBOOK.md](docs/en/PORTING-PLAYBOOK.md)、[docs/en/BOARD-DELTA-TEMPLATE.md](docs/en/BOARD-DELTA-TEMPLATE.md)、[docs/en/AI-PORTING-PROMPT.md](docs/en/AI-PORTING-PROMPT.md)
+
+> 规则：本仓库是 BH1002 参考基线；目标板没有证据的 GPIO/PHY/电源/复位/lane 参数必须标“未知”，不得猜测。
+
 ## 目录
 
 | 目录 | 内容 |
@@ -20,9 +30,9 @@ U-Boot 2026.07 板级文件、Armbian rootfs 定制层与整包镜像制作说�
 | `u-boot-2026.07/` | 主线 U-Boot 2026.07（commit `ece349a`）的 BH1002 板级 dts/defconfig、构建脚本与说明 |
 | `armbian/` | BH1002 的 Armbian 26.11.3 (resolute) rootfs 修改说明、整包固件镜像制作与内容清单 |
 | `patches/` | Linux 7.3.6 / U-Boot v2026.07 的 BH1002 板级 git-format 补丁 |
-| `docs/` | 硬件清单、分区表、启动链分析、runtime DTS 分析、移植指南、really 参考机对照等 |
+| `docs/` | 硬件清单、分区表、启动链分析、runtime DTS 分析、新板移植手册/差异表/AI 提示词、移植指南、really 参考机对照等 |
 | `reports/` | 原厂 Android 运行态抓取的 dmesg/getprop/logcat/sysfs 快照 |
-| `scripts/` | 运行时资料抓取脚本（Android 侧 / 主机侧） |
+| `scripts/` | 运行时资料抓取脚本、`compare-runtime-dts.py` runtime DTS 对比工具 |
 
 > 大文件不入库：内核/U-Boot 完整源码见 [Releases](#releases)，rootfs 镜像与整包固件 img、原厂分区备份等
 > 见 [docs/CURATION.md](docs/CURATION.md) 的说明与获取方式。
