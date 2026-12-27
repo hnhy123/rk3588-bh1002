@@ -1,107 +1,115 @@
-# BH1002（RK3588）Armbian 主线化移植
+# BH1002 (RK3588) Armbian Mainline Port
 
-简体中文 | [English](README.en.md)（`en` 分支为英文入口）
+[简体中文](README.zh-CN.md) | English
 
-本仓库保存一台 **BH1002 / RK3588 电视盒**（8GB LPDDR4X + 128GB eMMC，无屏无触摸）的 Linux 主线化移植成果：
-从原厂 Android 12（vendor 5.10 内核）提取的 runtime 设备树与硬件资料、Linux 7.3.6 主线板级设备树、
-U-Boot 2026.07 板级文件、Armbian rootfs 定制层与整包镜像制作说明，以及完整的排障记录。
+This repository documents the Linux mainline port of a **BH1002 / RK3588 TV box**
+(8 GB LPDDR4X + 128 GB eMMC, no panel / no touch): the vendor Android 12 runtime
+device tree and hardware data extracted from the device, the Linux 7.3.6 board
+device tree, U-Boot 2026.07 board files, the Armbian rootfs customisation and
+full-image build notes, and the complete troubleshooting history.
 
-- 怎么用这个仓库：[docs/USAGE.md](docs/USAGE.md)
-- 现在做到哪一步：[docs/STATUS.md](docs/STATUS.md)
-- 完整移植/排障史：[docs/PORTING-HISTORY.md](docs/PORTING-HISTORY.md)
-- 这个仓库是怎么整理出来的：[docs/CURATION.md](docs/CURATION.md)
+- How to use this repo: [docs/USAGE.md](docs/USAGE.md) (Chinese)
+- Current status: [docs/STATUS.md](docs/STATUS.md) (Chinese)
+- Full porting / debugging history: [docs/PORTING-HISTORY.md](docs/PORTING-HISTORY.md) (Chinese)
+- How this repo was curated: [docs/CURATION.md](docs/CURATION.md) (Chinese)
 
-## 目录
-
-| 目录 | 内容 |
-| --- | --- |
-| `android-dtb/` | 原厂 Android 12 runtime device-tree（正常启动 / recovery / boot.img EVB7 / U-Boot FIT FDT / dtbo overlay）及提取脚本 |
-| `kernel-7.3/` | Linux 7.3.6 主线板级设备树 `rk3588-bh1002.dts`（含 dtb）、内核配置、dtb 构建说明与脚本 |
-| `u-boot-2026.07/` | 主线 U-Boot 2026.07（commit `ece349a`）的 BH1002 板级 dts/defconfig、构建脚本与说明 |
-| `armbian/` | BH1002 的 Armbian 26.11.3 (resolute) rootfs 修改说明、整包固件镜像制作与内容清单 |
-| `patches/` | Linux 7.3.6 / U-Boot v2026.07 的 BH1002 板级 git-format 补丁 |
-| `docs/` | 硬件清单、分区表、启动链分析、runtime DTS 分析、移植指南、really 参考机对照等 |
-| `reports/` | 原厂 Android 运行态抓取的 dmesg/getprop/logcat/sysfs 快照 |
-| `scripts/` | 运行时资料抓取脚本（Android 侧 / 主机侧） |
-
-> 大文件不入库：内核/U-Boot 完整源码见 [Releases](#releases)，rootfs 镜像与整包固件 img、原厂分区备份等
-> 见 [docs/CURATION.md](docs/CURATION.md) 的说明与获取方式。
+> This is the `en` branch: the entry README is in English (Chinese version in
+> `README.zh-CN.md`). Detailed documents under `docs/` remain in Simplified Chinese.
 
 ## Releases
 
-完整源码 tarball（已含 BH1002 板级文件，可直接编译）与补丁挂在 Releases：
+Full source archives (patched with the BH1002 board files) and clean patch sets
+are attached to the GitHub release:
 
 **https://github.com/hnhy123/rk3588-bh1002/releases/tag/v26.11.3-bh1002**
 
-| 附件 | 说明 |
+| Asset | Description |
 | --- | --- |
-| `linux-7.3.6-bh1002.tar.xz` | Linux 7.3.6 完整源码树 + `rk3588-bh1002.dts` + Makefile 条目（161 MB） |
-| `u-boot-2026.07-bh1002.tar.xz` | U-Boot v2026.07 完整源码树 + BH1002 defconfig / DTS / u-boot dtsi（29 MB） |
-| `linux-7.3.6-bh1002.patch` | Linux 7.3.6 独立 git-format 补丁（同 [`patches/`](patches/)） |
-| `u-boot-2026.07-bh1002.patch` | U-Boot v2026.07 独立 git-format 补丁（同 [`patches/`](patches/)） |
+| `linux-7.3.6-bh1002.tar.xz` | Complete Linux 7.3.6 source tree with `rk3588-bh1002.dts` + `Makefile` entry (161 MB) |
+| `u-boot-2026.07-bh1002.tar.xz` | Complete U-Boot v2026.07 source tree with BH1002 defconfig, DTS and U-Boot dtsi (29 MB) |
+| `linux-7.3.6-bh1002.patch` | Standalone git-format patch for Linux 7.3.6 (also in [`patches/`](patches/)) |
+| `u-boot-2026.07-bh1002.patch` | Standalone git-format patch for U-Boot v2026.07 (also in [`patches/`](patches/)) |
 
-补丁可对上游原版源码 `git apply` / `patch -p1`；tarball 已内置板级文件，解压后直接用
-[`kernel-7.3/build-dtb.sh`](kernel-7.3/build-dtb.sh) / [`u-boot-2026.07/build.sh`](u-boot-2026.07/build.sh) 编译。
+Apply the patches to a pristine upstream tree with `git apply` or
+`patch -p1`; the tarballs already contain the board files and can be built
+directly with [`kernel-7.3/build-dtb.sh`](kernel-7.3/build-dtb.sh) and
+[`u-boot-2026.07/build.sh`](u-boot-2026.07/build.sh).
 
-## 板级硬件
+## Repository layout
 
-| 项 | 配置 |
+| Directory | Contents |
 | --- | --- |
-| 型号 | BH1002，RK3588（4×Cortex-A76 + 4×Cortex-A55，Mali-G610 MC4） |
-| 内存 | 8 GB LPDDR4X-2112 |
-| 存储 | eMMC 116.5 GiB（`/dev/mmcblk0`，单分区 `armbi_root`，HS400） |
-| 显示 | 两路 HDMI 输出：① 原生 HDMI0 TX（`fde80000`，dw_hdmi_qp）② DP1（`fde60000`）→ IT6563FN → HDMI；另有 HDMI IN（`hdmirx@fdee0000`，主线无驱动）。**无 eDP/DSI 屏、无触摸** |
-| 有线网 | GMAC1（`ethernet@fe1c0000`），RGMII-RXID，外置 RTL8211F @MDIO1，1 Gbps（Armbian 接口名 `end0`） |
-| 无线 | AP6275P（BCM43752A2，PCIe `pcie2x1l0`，GPIO0_C4 供电使能 / GPIO1_B4 复位）+ 蓝牙（UART9） |
-| 音频 | ES8388 @ i2c7（+ HDMI0/DP0/DP1/HDMI-IN 声卡） |
-| 电源 | RK806（SPI2）+ RK8602/RK8603（i2c0），共 49 路 regulator；cpufreq/thermal 正常 |
-| 其它 | RTC HYM8563 @ i2c6；加速度计 mxc6655xa @ i2c1；HUSB311 Type-C CC/PD @ i2c6 0x4e；ADC 按键；eMMC；USB3.1 Hub（`usb_host1_xhci`）；门铃/键鼠 HID |
-| M.2 B-key | 原厂配 5G 模块，插槽走 PCIe2.0 x1（`pcie2x1l2`，与 SATA0 共用 `combphy0_ps`）；实测 NGFF SATA SSD 不识别（不走 SATA0） |
-| Type-C | OTG0 `usb@fc000000`，mainline 下 USB2 可用；USB3 SuperSpeed 未通（枚举 480M，见 STATUS） |
+| `android-dtb/` | Vendor Android 12 runtime device tree (normal boot / recovery / boot.img EVB7 / U-Boot FIT FDT / dtbo overlay) and extraction scripts |
+| `kernel-7.3/` | Linux 7.3.6 board DTS `rk3588-bh1002.dts` (+ compiled dtb), kernel config, DTB build notes and script |
+| `u-boot-2026.07/` | Mainline U-Boot 2026.07 (commit `ece349a`) BH1002 DTS/defconfig/dtsi, build script and notes |
+| `armbian/` | BH1002 Armbian 26.11.3 (resolute) rootfs customisation, full-image build notes and package list |
+| `patches/` | Git-format board support patches for Linux 7.3.6 and U-Boot v2026.07 |
+| `docs/` | Hardware inventory, partition table, boot chain analysis, runtime DTS analysis, porting guide, Really reference comparison, etc. |
+| `reports/` | dmesg/getprop/logcat/sysfs snapshots captured on vendor Android |
+| `scripts/` | Runtime capture scripts (Android side / host side) |
 
-## 当前状态（简要）
+> Large binaries are not committed: full kernel/U-Boot source is available from
+> the release above; rootfs images and vendor firmware backups are described in
+> [docs/CURATION.md](docs/CURATION.md).
 
-- **启动**：自编 U-Boot 2026.07 + Linux 7.3.6-edge-rockchip64（Armbian 26.11.3 resolute / GNOME），从 eMMC 正常启动
-- **已通**：两路 HDMI 输出（1920×1080）、GPU panthor（+ PanVK Vulkan 1.4，Mesa 26.2.4）、eMMC HS400、有线千兆 + WiFi + 蓝牙、
-  音频 ES8388、RTC、加速度计、49 路 regulator、cpufreq/thermal、USB-A（USB3.1 Hub）、Type-C USB2、键鼠 HID
-- **未完成/已知问题**：HDMI IN（无主线 rk3588-hdmirx 驱动）、Type-C USB3（HUSB311 无主线驱动 + SS 通路仍 RxDetect）、
-  M.2 B-key（当前 DTS 为 SATA 模式；测 PCIe 需要正确 GPIO3_PD1 复位，之前试错导致挂死已回滚）、
-  USB AX88179A 网卡（被 cdc_ncm 占用 NO-CARRIER，未使用可忽略）
-- **收尾项已完成**：首次开机向导已还原（`.not_logged_in_yet` 流程）、已安装 `mesa-vulkan-drivers`（PanVK 可用）、
-  已卸载原厂 Really 镜像残留的 `gpsd-clients`（xgps / xgpsspeed 等）
-- **整包固件 img**：已制作 8.02 GiB 单文件可启动镜像（见 `armbian/README.md`，不入库）
+## Hardware summary
 
-逐项状态、证据与后续见 [docs/STATUS.md](docs/STATUS.md)。
+| Item | Configuration |
+| --- | --- |
+| Model | BH1002, RK3588 (4× Cortex-A76 + 4× Cortex-A55, Mali-G610 MC4) |
+| RAM | 8 GB LPDDR4X-2112 |
+| Storage | eMMC 116.5 GiB (`/dev/mmcblk0`, single partition `armbi_root`, HS400) |
+| Display | Two HDMI outputs: ① native HDMI0 TX (`fde80000`, `dw_hdmi_qp`) ② DP1 (`fde60000`) → IT6563FN → HDMI; plus HDMI IN (`hdmirx@fdee0000`, no mainline driver). **No eDP/DSI panel, no touch** |
+| Ethernet | GMAC1 (`ethernet@fe1c0000`), RGMII-RXID, external RTL8211F @ MDIO1, 1 Gbps (interface `end0`) |
+| Wireless | AP6275P (BCM43752A2, PCIe `pcie2x1l0`, power enable GPIO0_C4 / reset GPIO1_B4) + Bluetooth (UART9) |
+| Audio | ES8388 @ i2c7 (plus HDMI0/DP0/DP1/HDMI-IN sound cards) |
+| Power | RK806 (SPI2) + RK8602/RK8603 (i2c0), 49 regulators total; cpufreq/thermal working |
+| Other | RTC HYM8563 @ i2c6; accelerometer mxc6655xa @ i2c1; HUSB311 Type-C CC/PD @ i2c6 0x4e; ADC keys; eMMC; USB3.1 Hub (`usb_host1_xhci`); HID keyboard/mouse |
+| M.2 B-key | Populated with a 5G module on the stock unit; the slot uses PCIe 2.0 x1 (`pcie2x1l2`, shares `combphy0_ps` with SATA0). An NGFF SATA SSD was tested and does not enumerate (slot is not wired to SATA0) |
+| Type-C | OTG0 `usb@fc000000`; USB2 works under mainline, USB3 SuperSpeed is not working yet (enumerates at 480 Mbps, see STATUS) |
 
-## 启动链与存储布局
+## Current status (summary)
+
+- **Boot**: self-built U-Boot 2026.07 + Linux 7.3.6-edge-rockchip64 (Armbian 26.11.3 resolute / GNOME) booting from eMMC.
+- **Working**: dual HDMI output (1920×1080), GPU panthor (+ PanVK Vulkan 1.4, Mesa 26.2.4), eMMC HS400, gigabit Ethernet + WiFi + Bluetooth, ES8388 audio, RTC, accelerometer, 49 regulators, cpufreq/thermal, USB-A (USB3.1 hub), Type-C USB2, HID input.
+- **Not finished / known issues**: HDMI IN (no mainline `rk3588-hdmirx` driver), Type-C USB3 (no mainline HUSB311 driver + SS path stays in RxDetect), M.2 B-key (DTS currently SATA mode; PCIe test needs correct GPIO3_PD1 reset; earlier trial caused a boot hang and was rolled back), USB AX88179A NIC (claimed by `cdc_ncm`, NO-CARRIER; ignored).
+- **Final touches done**: first-boot wizard restored (`.not_logged_in_yet` flow), `mesa-vulkan-drivers` installed (PanVK available), vendor Really leftovers `gpsd-clients` (xgps / xgpsspeed etc.) purged.
+- **Full disk image**: 8.02 GiB single-file bootable image built (see `armbian/README.md`, not committed).
+
+See [docs/STATUS.md](docs/STATUS.md) for per-item status and evidence.
+
+## Boot chain and storage layout
 
 ```text
-BootROM → MiniLoader（厂商 loader，Maskrom 刷写用）
-        → LBA 0x40    idbloader.img（TPL DDR blob + SPL）
-        → LBA 0x4000  u-boot.itb（FIT：U-Boot + BL31 v1.48 + BH1002 板级 DT）
-        → GPT（LBA0 起，LBA 0x8000 = 16 MiB 起为主分区）
+BootROM → MiniLoader (vendor loader for Maskrom flashing)
+        → LBA 0x40    idbloader.img (TPL DDR blob + SPL)
+        → LBA 0x4000  u-boot.itb (FIT: U-Boot + BL31 v1.48 + BH1002 board DT)
+        → GPT (at LBA0; main partition starts at LBA 0x8000 = 16 MiB)
             p1  ext4 "armbi_root"  UUID 1e6a19a7-3428-48e6-8174-214f05b44acf
-                /boot/boot.scr  (script bootmeth, 标准 Armbian 布局)
+                /boot/boot.scr  (script bootmeth, standard Armbian layout)
                 /boot/armbianEnv.txt  fdtfile=rockchip/rk3588-bh1002.dtb  rootdev=UUID=1e6a19a7-...
-        → Linux 7.3.6-edge-rockchip64 + GDM (GNOME) / ttyS2 1500000
+        → Linux 7.3.6-edge-rockchip64 + GDM (GNOME) / ttyS2 at 1500000
 ```
 
-串口：`uart2m0`（GPIO0_B5/B6，`serial@feb50000`），1500000 8N1，`console=ttyS2,1500000n8`；
-`earlycon=uart8250,mmio32,0xfeb50000`（不能带波特率）。
+Serial console: `uart2m0` (GPIO0_B5/B6, `serial@feb50000`), 1500000 8N1,
+`console=ttyS2,1500000n8`; `earlycon=uart8250,mmio32,0xfeb50000` (without baud rate).
 
-## 版本基线
+## Version baseline
 
-| 组件 | 版本 / 来源 |
+| Component | Version / source |
 | --- | --- |
-| U-Boot | mainline v2026.07（commit `ece349ade2973e220f524ce59e59711cc919263f`），`2026.07_armbian-2026.07-bh1002` |
-| ATF / DDR | rkbin BL31 v1.48；DDR `rk3588_ddr_lp4_2112MHz_lp5_2400MHz_v1.20_20250926.bin`（与 Really TVI2340R 机对齐） |
-| 内核 | Linux 7.3.6 mainline（`7.3.6-edge-rockchip64`），板级 dts `rk3588-bh1002.dts` |
-| rootfs | Armbian 26.11.3 resolute（Ubuntu 26.04 用户态）GNOME 桌面，源自 Armbian 官方 unofficial Really 镜像二次配置 |
-| GPU / Vulkan | panthor 内核驱动 + Mesa 26.2.4 `mesa-vulkan-drivers`（driverName=panvk） |
-| 整包 img | `bh1002-armbian-26.11.3-full.img`，8.02 GiB，sha256 `e5bb6637…`（本地 `armbian/09-rootfs/`，未入库） |
+| U-Boot | mainline v2026.07 (commit `ece349ade2973e220f524ce59e59711cc919263f`), `2026.07_armbian-2026.07-bh1002` |
+| ATF / DDR | rkbin BL31 v1.48; DDR `rk3588_ddr_lp4_2112MHz_lp5_2400MHz_v1.20_20250926.bin` (aligned with the Really TVI2340R device) |
+| Kernel | Linux 7.3.6 mainline (`7.3.6-edge-rockchip64`), board DTS `rk3588-bh1002.dts` |
+| rootfs | Armbian 26.11.3 resolute (Ubuntu 26.04 userland) GNOME, customised from the Armbian unofficial Really image |
+| GPU / Vulkan | panthor kernel driver + Mesa 26.2.4 `mesa-vulkan-drivers` (`driverName=panvk`) |
+| Full image | `bh1002-armbian-26.11.3-full.img`, 8.02 GiB, sha256 `e5bb6637…` (local only, not committed) |
 
-## 许可与致谢
+## License and credits
 
-- 本仓库中的板级 dts / 脚本 / 文档为本项目整理，可自由参考复用；
-- Linux/U-Boot 源码分别遵循 GPL-2.0，Rockchip rkbin 二进制来自 armbian/rkbin；
-- 参考机器：`Junklords/rk3588_livedeck_really`（Armbian 26.11.3 / kernel 7.3.6-edge-rockchip64 / U-Boot 2026.07）。
+- Board DTS, scripts and documentation in this repository were produced for this
+  port and may be freely referenced and reused.
+- Linux and U-Boot source are licensed under GPL-2.0; Rockchip rkbin binaries
+  come from `armbian/rkbin`.
+- Reference device: `Junklords/rk3588_livedeck_really` (Armbian 26.11.3 / kernel
+  7.3.6-edge-rockchip64 / U-Boot 2026.07).
