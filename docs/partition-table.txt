@@ -1,0 +1,33 @@
+=== BH1002 eMMC GPT 分区表（rkdeveloptool ppt 实测，2026-12-26）===
+总扇区：244318208 扇区（116.5 GiB，Samsung eMMC，512B/扇区）
+
+NO  LBA(hex)  起始扇区(dec)  分区名          大小
+00  00002000  8192           security        4 MiB   (8192 扇区)
+01  00004000  16384          uboot           4 MiB
+02  00006000  24576          trust           4 MiB
+03  00008000  32768          misc            4 MiB
+04  0000A000  40960          dtbo            4 MiB
+05  0000C000  49152          vbmeta          1 MiB   (2048 扇区)
+06  0000C800  51200          boot            64 MiB  (131072 扇区)
+07  0002C800  182272         recovery        108 MiB (221184 扇区)
+08  00062800  403456         backup          372 MiB (761856 扇区)
+09  0011C800  1167360        cache           384 MiB (786432 扇区)
+10  001DC800  1953792        metadata        16 MiB  (32768 扇区)
+11  001E4800  1984512        extra           2 GiB   (4194304 扇区)
+12  005E4800  6180864        baseparameter   1 MiB   (2048 扇区)
+13  005E5000  6184960        super           5.5 GiB (11640832 扇区)
+14  010FF000  17821696       userdata        110594 MiB（约 108 GiB）
+
+=== 分区前的前端区域（LBA 0 ~ 0x1FFF，4 MiB，idb_front.img）===
+LBA 0        : 保护性 MBR
+LBA 1        : GPT 头（EFI PART）
+LBA 64 起    : RKSS 签名结构 + 多批 RK3 loader 数据（MiniLoader/SPL，含 rv1126-pinctrl 等 dtb 串）
+
+=== 备注 ===
+- 单 boot 槽，无 A/B。
+- 跳过 userdata 的连续镜像 = LBA 0 ~ 0x010FEFFF，共 17821696 扇区 = 8.5 GiB
+  （已备份为 ../quanpan/firmware_no_userdata.img）。
+- 用 rkdeveloptool 刷写示例：
+    rl <LBA> <扇区数> out.img     （读）
+    wl <LBA> in.img               （写）
+    整包还原：wl 0 firmware_no_userdata.img 后刷 userdata 或不刷（首次启动 userdata 会被格式化）。

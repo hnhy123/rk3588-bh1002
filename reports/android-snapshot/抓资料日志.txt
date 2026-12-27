@@ -1,0 +1,68 @@
+id
+cat /proc/device-tree/model; echo
+ls /proc/device-tree | head -30
+tar -cf /sdcard/bh-runtime-dt.tar -C /proc/device-tree . && echo TAR_OK
+cat /sys/class/drm/card0-eDP-1/edid > /sdcard/edid.bin 2>/dev/null; ls -l /sdcard/edid.bin
+dmesg > /sdcard/dmesg.txt 2>&1; head -2 /sdcard/dmesg.txt
+logcat -d > /sdcard/logcat.txt 2>&1; wc -l /sdcard/logcat.txt
+getprop > /sdcard/getprop.txt
+ls /sys/class/drm /sys/class/backlight /sys/class/input /sys/bus/i2c/devices > /sdcard/sysfs_list.txt 2>&1
+ls -l /sdcard/bh-runtime-dt.tar /sdcard/edid.bin /sdcard/*.txt
+
+
+
+:/storage/emulated/0 $ id
+uid=10082(u0_a82) gid=10082(u0_a82) groups=10082(u0_a82),1077(external_storage),3003(inet),9997(everybody),20082(u0_a82_cache),50082(all_a82) context=u:r:untrusted_app:s0:c82,c256,c512,c768
+:/storage/emulated/0 $ cat /proc/device-tree/model; echo
+Rockchip RK3588 EVB7 LP4 V10 Board
+:/storage/emulated/0 $ ls /proc/device-tree | head -30
+#address-cells
+#size-cells
+__symbols__
+adc-keys
+aliases
+arm-pmu
+av1d@fdc70000
+avdd-1v2-cam-s0
+avsd-plus@fdb51000
+backlight
+backlight1
+backlight2
+cam_ircut
+can@fea50000
+can@fea60000
+can@fea70000
+chosen
+clock-controller@fd7c0000
+clocks
+cluster0-opp-table
+cluster1-opp-table
+cluster2-opp-table
+codec-digital@fe500000
+compatible
+cpu-work-det-regulator
+cpu-work-det2-regulator
+cpuinfo
+cpus
+crypto@fe370000
+csi2-dcphy0
+:/storage/emulated/0 $ tar -cf /sdcard/bh-runtime-dt.tar -C /proc/device-tree . && echo TAR_OK
+TAR_OK
+:/storage/emulated/0 $ cat /sys/class/drm/card0-eDP-1/edid > /sdcard/edid.bin 2>/dev/null; ls -l /sdcard/edid.bin
+-rw-rw---- 1 u0_a78 media_rw 0 2026-12-27 13:39 /sdcard/edid.bin
+:/storage/emulated/0 $ dmesg > /sdcard/dmesg.txt 2>&1; head -2 /sdcard/dmesg.txt
+[    1.612932] [    T0] Booting Linux on physical CPU 0x0000000000 [0x412fd050]
+[    1.612954] [    T0] Linux version 5.10.110+ (root@compileserver) (Android (7284624, based on r416183b) clang version 12.0.5 (https://android.googlesource.com/toolchain/llvm-project c935d99d7cf2016289302412d708641d52d2f7ee), LLD 12.0.5 (/buildbot/src/android/llvm-toolchain/out/llvm-project/lld c935d99d7cf2016289302412d708641d52d2f7ee)) #163 SMP PREEMPT Fri May 10 12:03:53 HKT 2024
+:/storage/emulated/0 $ logcat -d > /sdcard/logcat.txt 2>&1; wc -l /sdcard/logcat.txt
+113 /sdcard/logcat.txt
+:/storage/emulated/0 $ getprop > /sdcard/getprop.txt
+:/storage/emulated/0 $ ls /sys/class/drm /sys/class/backlight /sys/class/input /sys/bus/i2c/devices > /sdcard/sysfs_list.txt 2>&1
+:/storage/emulated/0 $ ls -l /sdcard/bh-runtime-dt.tar /sdcard/edid.bin /sdcard/*.txt
+-rw-rw---- 1 u0_a78 media_rw      552 2026-12-27 13:32 /sdcard/New_0.txt
+-rw-rw---- 1 u0_a78 media_rw 10529792 2026-12-27 13:39 /sdcard/bh-runtime-dt.tar
+-rw-rw---- 1 u0_a78 media_rw   231919 2026-12-27 13:39 /sdcard/dmesg.txt
+-rw-rw---- 1 u0_a78 media_rw        0 2026-12-27 13:39 /sdcard/edid.bin
+-rw-rw---- 1 u0_a78 media_rw    31637 2026-12-27 13:39 /sdcard/getprop.txt
+-rw-rw---- 1 u0_a78 media_rw    15606 2026-12-27 13:39 /sdcard/logcat.txt
+-rw-rw---- 1 u0_a78 media_rw      578 2026-12-27 13:39 /sdcard/sysfs_list.txt
+:/storage/emulated/0 $

@@ -1,0 +1,6 @@
+// SPDX-License-Identifier: (GPL-2.0+ OR MIT)
+/*
+ * BH1002 U-Boot specific device tree bits (binman FIT layout, SPL boot order).
+ */
+
+#include "rk3588-u-boot.dtsi"

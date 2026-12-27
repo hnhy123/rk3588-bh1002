@@ -1,0 +1,30 @@
+=== 备份开始 2026年 12月 26日 星期六 17:15:26 CST ===
+--- 备份 security (start=0x2000 count=8192) ---
+  OK  security  size=4194304  sha256=9700ea19fef080b6322b81f6bd9ba23cd368f4d483a1f78dadf8913510e495e5
+--- 备份 uboot (start=0x4000 count=8192) ---
+  OK  uboot  size=4194304  sha256=6cc833de392677b48a2f6ceeea4bff5571ca9c925c32a50e905682fe9ed0ce39
+--- 备份 trust (start=0x6000 count=8192) ---
+  OK  trust  size=4194304  sha256=bb9f8df61474d25e71fa00722318cd387396ca1736605e1248821cc0de3d3af8
+--- 备份 misc (start=0x8000 count=8192) ---
+  OK  misc  size=4194304  sha256=bcb1c6533fc523900d38462c93dc041f616c003bd3461d3f1a3d2abd9c78e524
+--- 备份 dtbo (start=0xA000 count=8192) ---
+  OK  dtbo  size=4194304  sha256=b63ee28ba9f0e61ff2b396d801c41780f3c70a7cb277dd311948225c35972915
+--- 备份 vbmeta (start=0xC000 count=2048) ---
+  OK  vbmeta  size=1048576  sha256=55c756a46c3903fb08f32d94c94f9c2160d031fa61530aab24beebff15c2ccfb
+--- 备份 boot (start=0xC800 count=131072) ---
+  OK  boot  size=67108864  sha256=ad8adba02fdeb0b3291ba7243884edd184351e138bd948864e78cc3c322f0493
+--- 备份 recovery (start=0x2C800 count=221184) ---
+  OK  recovery  size=113246208  sha256=df6f223e8a81630de57bd5d2eee74a0343a13470b0fe069795079c0205798430
+--- 备份 backup (start=0x62800 count=761856) ---
+  OK  backup  size=390070272  sha256=4c0437dd76372ac528b12c622482c13c3af3e21931d9871fa297bf0319ed6665
+--- 备份 cache (start=0x11C800 count=786432) ---
+  OK  cache  size=402653184  sha256=2957918be8218ec146f72ab31abdb4fcd3ab2234587b01c7b68ba7041fac2b68
+--- 备份 metadata (start=0x1DC800 count=32768) ---
+  OK  metadata  size=16777216  sha256=8342b2b305a54ff524ef354fd5a6151d77c967c4d0f2aab0b80fd4a872748591
+--- 备份 extra (start=0x1E4800 count=4194304) ---
+  OK  extra  size=2147483648  sha256=3234232abb0efe7af1f3c2efcfb48e76c5ff6a1e5984f7e35859806d9d1f50cc
+--- 备份 baseparameter (start=0x5E4800 count=2048) ---
+  OK  baseparameter  size=1048576  sha256=081502206a5c5dfbc1bbfd3138b52dccbbfee9818d7889820af8f6e207717eef
+--- 备份 super (start=0x5E5000 count=11640832) ---
+  OK  super  size=5960105984  sha256=6d304d62e7a6a906b779f01a4e3597f190a55707acfdda384180b9f8e46e5ca3
+=== 备份结束 2026年 12月 26日 星期六 17:21:25 CST ===

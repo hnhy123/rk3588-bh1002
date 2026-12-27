@@ -1,0 +1,56 @@
+// SPDX-License-Identifier: (GPL-2.0+ OR MIT)
+/*
+ * BH1002 — minimal U-Boot device tree (Rockchip RK3588)
+ *
+ * Derived from the runtime device tree captured on the device
+ * (armbian/02-dts/runtime-android.dts):
+ *  - console : uart2 (serial@feb50000), pinctrl uart2m0_xfer (GPIO0_B5/B6), 1500000 8N1
+ *              (原厂 runtime dt 的 fiq-debugger: rockchip,serial-id=<2>,
+ *               pinctrl-0=<0x1f8> = &uart2m0_xfer —— 实际调试口是 m0，不是 m1)
+ *  - storage : eMMC on sdhci (mmc@fe2e0000), 8-bit, non-removable
+ *  - DRAM    : LPDDR4X 2112MHz, initialised by the external TPL blob
+ *
+ * Only what U-Boot needs. Display/WiFi/audio/touch live in the Linux DT.
+ */
+
+/dts-v1/;
+#include "rk3588.dtsi"
+
+/ {
+	model = "BH1002 (Rockchip RK3588)";
+	compatible = "rockchip,bh1002", "rockchip,rk3588";
+
+	aliases {
+		mmc0 = &sdhci;
+	};
+
+	chosen {
+		stdout-path = "serial2:1500000n8";
+		u-boot,spl-boot-order = "same-as-spl", &sdhci;
+	};
+
+	vcc_3v3_s3: regulator-vcc-3v3-s3 {
+		compatible = "regulator-fixed";
+		regulator-name = "vcc_3v3_s3";
+		regulator-min-microvolt = <3300000>;
+		regulator-max-microvolt = <3300000>;
+		regulator-always-on;
+		regulator-boot-on;
+	};
+};
+
+&sdhci {
+	bus-width = <8>;
+	no-sd;
+	no-sdio;
+	non-removable;
+	mmc-hs200-1_8v;
+	vmmc-supply = <&vcc_3v3_s3>;
+	status = "okay";
+};
+
+&uart2 {
+	pinctrl-names = "default";
+	pinctrl-0 = <&uart2m0_xfer>;
+	status = "okay";
+};

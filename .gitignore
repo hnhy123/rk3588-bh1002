@@ -1,0 +1,13 @@
+# build outputs / large binaries not shipped
+*.img
+*.img.gz
+*.tar
+*.tar.gz
+*.tar.xz
+out/
+rkbin/
+linux-7.3.6/
+u-boot-v2026.07/
+__pycache__/
+*.pyc
+.DS_Store

@@ -1,0 +1,113 @@
+--------- beginning of main
+12-27 13:34:05.458  2385  2385 E bin.mt.plus: Not starting debugger since process cannot load the jdwp agent.
+12-27 13:34:05.478  2385  2385 D CompatibilityChangeReporter: Compat change id reported: 171979766; UID 10082; state: DISABLED
+12-27 13:34:05.577  2385  2385 V GraphicsEnvironment: ANGLE Developer option for 'bin.mt.plus' set to: 'default'
+12-27 13:34:05.577  2385  2385 V GraphicsEnvironment: ANGLE GameManagerService for bin.mt.plus: false
+12-27 13:34:05.577  2385  2385 V GraphicsEnvironment: Neither updatable production driver nor prerelease driver is supported.
+12-27 13:34:05.578  2385  2385 D NetworkSecurityConfig: No Network Security Config specified, using platform default
+12-27 13:34:05.579  2385  2385 D NetworkSecurityConfig: No Network Security Config specified, using platform default
+12-27 13:34:05.579  2385  2385 I Custom Module: Loading modules from /extra/modules/digitalhuman/app-debug-14.apk
+12-27 13:34:05.579  2385  2385 W bin.mt.plus: Opening an oat file without a class loader. Are you using the deprecated DexFile APIs?
+12-27 13:34:05.576  2385  2385 I bin.mt.plus: type=1400 audit(0.0:620): avc: denied { search } for name="/" dev="mmcblk0p12" ino=2 scontext=u:r:untrusted_app:s0:c82,c256,c512,c768 tcontext=u:object_r:extra_data_file_type:s0 tclass=dir permissive=1 app=bin.mt.plus
+12-27 13:34:05.576  2385  2385 I bin.mt.plus: type=1400 audit(0.0:621): avc: denied { read } for name="modules.list" dev="mmcblk0p12" ino=18 scontext=u:r:untrusted_app:s0:c82,c256,c512,c768 tcontext=u:object_r:extra_data_file_type:s0 tclass=file permissive=1 app=bin.mt.plus
+12-27 13:34:05.576  2385  2385 I bin.mt.plus: type=1400 audit(0.0:622): avc: denied { open } for path="/extra/modules/conf/modules.list" dev="mmcblk0p12" ino=18 scontext=u:r:untrusted_app:s0:c82,c256,c512,c768 tcontext=u:object_r:extra_data_file_type:s0 tclass=file permissive=1 app=bin.mt.plus
+12-27 13:34:05.576  2385  2385 I bin.mt.plus: type=1400 audit(0.0:623): avc: denied { getattr } for path="/extra/modules/conf/modules.list" dev="mmcblk0p12" ino=18 scontext=u:r:untrusted_app:s0:c82,c256,c512,c768 tcontext=u:object_r:extra_data_file_type:s0 tclass=file permissive=1 app=bin.mt.plus
+12-27 13:34:05.576  2385  2385 I bin.mt.plus: type=1400 audit(0.0:624): avc: denied { map } for path="/extra/modules/digitalhuman/app-debug-14.apk" dev="mmcblk0p12" ino=22 scontext=u:r:untrusted_app:s0:c82,c256,c512,c768 tcontext=u:object_r:extra_data_file_type:s0 tclass=file permissive=1 app=bin.mt.plus
+12-27 13:34:05.625  2385  2385 D Custom Module: /extra/modules/digitalhuman/app-debug-14.apk not for this package...bin.mt.plus
+12-27 13:34:05.623  2385  2385 I bin.mt.plus: type=1400 audit(0.0:625): avc: denied { write } for name="property_service" dev="tmpfs" ino=590 scontext=u:r:untrusted_app:s0:c82,c256,c512,c768 tcontext=u:object_r:property_socket:s0 tclass=sock_file permissive=1 app=bin.mt.plus
+12-27 13:34:05.623  2385  2385 I bin.mt.plus: type=1400 audit(0.0:626): avc: denied { connectto } for path="/dev/socket/property_service" scontext=u:r:untrusted_app:s0:c82,c256,c512,c768 tcontext=u:r:init:s0 tclass=unix_stream_socket permissive=1 app=bin.mt.plus
+12-27 13:34:05.730  2385  2385 W bin.mt.plus: Accessing hidden field Ljava/util/Collections$SynchronizedCollection;->mutex:Ljava/lang/Object; (max-target-o, reflection, denied)
+12-27 13:34:05.730  2385  2385 W bin.mt.plus: Accessing hidden method Ljava/util/Collections$SynchronizedSet;-><init>(Ljava/util/Set;Ljava/lang/Object;)V (max-target-o, reflection, denied)
+12-27 13:34:05.730  2385  2385 W bin.mt.plus: Accessing hidden method Ljava/util/Collections$SynchronizedCollection;-><init>(Ljava/util/Collection;Ljava/lang/Object;)V (max-target-o, reflection, denied)
+12-27 13:34:05.765  2385  2385 I DecorView: DecorView, window mode: 1
+12-27 13:34:05.814  2385  2385 D CompatibilityChangeReporter: Compat change id reported: 171228096; UID 10082; state: ENABLED
+--------- beginning of kernel
+12-27 13:34:07.974  2407  2407 W audit   : audit_lost=511 audit_rate_limit=5 audit_backlog_limit=64
+12-27 13:34:07.974  2407  2407 E audit   : rate limit exceeded
+12-27 13:34:05.997  2385  2413 E bin.mt.plus: Invalid ID 0x00000000.
+--------- beginning of system
+12-27 13:34:06.329  2385  2481 W PackageParsing: Failed to parse /storage/emulated/0/Settings-bh1002-mod.apk
+12-27 13:34:06.329  2385  2481 W PackageParsing: java.io.FileNotFoundException: Corrupt XML binary file
+12-27 13:34:06.329  2385  2481 W PackageParsing: 	at android.content.res.ApkAssets.nativeOpenXml(Native Method)
+12-27 13:34:06.329  2385  2481 W PackageParsing: 	at android.content.res.ApkAssets.openXml(ApkAssets.java:379)
+12-27 13:34:06.329  2385  2481 W PackageParsing: 	at android.content.pm.parsing.ApkLiteParseUtils.parseApkLiteInner(ApkLiteParseUtils.java:302)
+12-27 13:34:06.329  2385  2481 W PackageParsing: 	at android.content.pm.parsing.ApkLiteParseUtils.parseApkLite(ApkLiteParseUtils.java:269)
+12-27 13:34:06.329  2385  2481 W PackageParsing: 	at android.content.pm.parsing.ApkLiteParseUtils.parseMonolithicPackageLite(ApkLiteParseUtils.java:99)
+12-27 13:34:06.329  2385  2481 W PackageParsing: 	at android.content.pm.parsing.ParsingPackageUtils.parseMonolithicPackage(ParsingPackageUtils.java:432)
+12-27 13:34:06.329  2385  2481 W PackageParsing: 	at android.content.pm.parsing.ParsingPackageUtils.parsePackage(ParsingPackageUtils.java:348)
+12-27 13:34:06.329  2385  2481 W PackageParsing: 	at android.content.pm.parsing.ParsingPackageUtils.parseDefault(ParsingPackageUtils.java:279)
+12-27 13:34:06.329  2385  2481 W PackageParsing: 	at android.app.ApplicationPackageManager.getPackageArchiveInfo(ApplicationPackageManager.java:2146)
+12-27 13:34:06.329  2385  2481 W PackageParsing: 	at l.ۥ۬ۘۨ.ۧ(Y17K:59)
+12-27 13:34:06.329  2385  2481 W PackageParsing: 	at l.ۢۖۧۨ.ۨ(23XQ:312)
+12-27 13:34:06.329  2385  2481 W PackageParsing: 	at l.۠ۘ۟.ۨ(EATM:137)
+12-27 13:34:06.329  2385  2481 W PackageParsing: 	at l.ۧۜۗۨ.call(5ATD:0)
+12-27 13:34:06.329  2385  2481 W PackageParsing: 	at java.util.concurrent.FutureTask.run(FutureTask.java:266)
+12-27 13:34:06.329  2385  2481 W PackageParsing: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
+12-27 13:34:06.329  2385  2481 W PackageParsing: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
+12-27 13:34:06.329  2385  2481 W PackageParsing: 	at java.lang.Thread.run(Thread.java:920)
+12-27 13:34:06.329  2385  2480 W PackageParsing: Failed to parse /storage/emulated/0/Settings-bh1002-mod.apk
+12-27 13:34:06.329  2385  2480 W PackageParsing: java.io.FileNotFoundException: Corrupt XML binary file
+12-27 13:34:06.329  2385  2480 W PackageParsing: 	at android.content.res.ApkAssets.nativeOpenXml(Native Method)
+12-27 13:34:06.329  2385  2480 W PackageParsing: 	at android.content.res.ApkAssets.openXml(ApkAssets.java:379)
+12-27 13:34:06.329  2385  2480 W PackageParsing: 	at android.content.pm.parsing.ApkLiteParseUtils.parseApkLiteInner(ApkLiteParseUtils.java:302)
+12-27 13:34:06.329  2385  2480 W PackageParsing: 	at android.content.pm.parsing.ApkLiteParseUtils.parseApkLite(ApkLiteParseUtils.java:269)
+12-27 13:34:06.329  2385  2480 W PackageParsing: 	at android.content.pm.parsing.ApkLiteParseUtils.parseMonolithicPackageLite(ApkLiteParseUtils.java:99)
+12-27 13:34:06.329  2385  2480 W PackageParsing: 	at android.content.pm.parsing.ParsingPackageUtils.parseMonolithicPackage(ParsingPackageUtils.java:432)
+12-27 13:34:06.329  2385  2480 W PackageParsing: 	at android.content.pm.parsing.ParsingPackageUtils.parsePackage(ParsingPackageUtils.java:348)
+12-27 13:34:06.329  2385  2480 W PackageParsing: 	at android.content.pm.parsing.ParsingPackageUtils.parseDefault(ParsingPackageUtils.java:279)
+12-27 13:34:06.329  2385  2480 W PackageParsing: 	at android.app.ApplicationPackageManager.getPackageArchiveInfo(ApplicationPackageManager.java:2146)
+12-27 13:34:06.329  2385  2480 W PackageParsing: 	at l.ۥ۬ۘۨ.ۧ(Y17K:59)
+12-27 13:34:06.329  2385  2480 W PackageParsing: 	at l.ۢۖۧۨ.ۨ(23XQ:312)
+12-27 13:34:06.329  2385  2480 W PackageParsing: 	at l.۠ۘ۟.ۨ(EATM:137)
+12-27 13:34:06.329  2385  2480 W PackageParsing: 	at l.ۧۜۗۨ.call(5ATD:0)
+12-27 13:34:06.329  2385  2480 W PackageParsing: 	at java.util.concurrent.FutureTask.run(FutureTask.java:266)
+12-27 13:34:06.329  2385  2480 W PackageParsing: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
+12-27 13:34:06.329  2385  2480 W PackageParsing: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
+12-27 13:34:06.329  2385  2480 W PackageParsing: 	at java.lang.Thread.run(Thread.java:920)
+12-27 13:34:33.562  2385  2385 I DecorView: DecorView, window mode: 1
+12-27 13:34:33.606  2385  2385 W bin.mt.plus: Class l.ۤۤۥ failed lock verification and will run slower.
+12-27 13:34:33.606  2385  2385 W bin.mt.plus: Common causes for lock verification issues are non-optimized dex code
+12-27 13:34:33.606  2385  2385 W bin.mt.plus: and incorrect proguard optimizations.
+12-27 13:34:42.346  2385  2385 D InputMethodManager: showSoftInput() view=l.۫ۨۥ{4896301 VFED...L. .F.p..ID 0,38-1920,804 #7f090461 app:id/MT_Protector aid=1073741826} flags=0 reason=SHOW_SOFT_INPUT
+12-27 13:34:42.619  2385  2385 D InsetsController: show(ime(), fromIme=true)
+12-27 13:34:54.161  2385  2385 D InputMethodManager: showSoftInput() view=l.۫ۨۥ{4896301 VFED...L. .F.p..ID 0,38-1920,726 #7f090461 app:id/MT_Protector aid=1073741826} flags=0 reason=SHOW_SOFT_INPUT
+12-27 13:34:54.172  2385  2385 D InsetsController: show(ime(), fromIme=true)
+12-27 13:35:06.409  2385  2385 I DecorView: DecorView, window mode: 1
+12-27 13:35:06.433  2385  2385 I DecorView: DecorView, window mode: 1
+12-27 13:35:06.494  2385  2385 D CompatibilityChangeReporter: Compat change id reported: 160794467; UID 10082; state: DISABLED
+12-27 13:35:23.452  2385  2385 D InputMethodManager: showSoftInput() view=l.ۦۢۧۨ{f65bd7f VFED.V... .F....ID 0,3-1920,817 #7f090418 app:id/MT_Protector aid=1073741824} flags=0 reason=SHOW_SOFT_INPUT
+12-27 13:35:23.518  2385  2385 D InsetsController: show(ime(), fromIme=true)
+12-27 13:35:26.021  2385  2385 D InputMethodManager: showSoftInput() view=l.ۦۢۧۨ{f65bd7f VFED.V... .F...... 0,3-1920,739 #7f090418 app:id/MT_Protector aid=1073741824} flags=0 reason=SHOW_SOFT_INPUT
+12-27 13:35:26.025  2385  2385 D InsetsController: show(ime(), fromIme=true)
+12-27 13:35:28.337  2385  2385 D CompatibilityChangeReporter: Compat change id reported: 147798919; UID 10082; state: ENABLED
+12-27 13:35:30.981  2385  2385 D InputMethodManager: showSoftInput() view=l.ۦۢۧۨ{f65bd7f VFED.V... .F...... 0,3-1920,739 #7f090418 app:id/MT_Protector aid=1073741824} flags=0 reason=SHOW_SOFT_INPUT
+12-27 13:35:30.985  2385  2385 D InsetsController: show(ime(), fromIme=true)
+12-27 13:35:32.034  2385  2385 D InputMethodManager: showSoftInput() view=l.ۦۢۧۨ{f65bd7f VFED.V... .F...... 0,3-1920,739 #7f090418 app:id/MT_Protector aid=1073741824} flags=0 reason=SHOW_SOFT_INPUT
+12-27 13:35:32.040  2385  2385 D InsetsController: show(ime(), fromIme=true)
+12-27 13:35:44.054  2385  2385 D InputMethodManager: showSoftInput() view=l.ۦۢۧۨ{f65bd7f VFED.V... .F...... 0,3-1920,739 #7f090418 app:id/MT_Protector aid=1073741824} flags=0 reason=SHOW_SOFT_INPUT
+12-27 13:35:44.058  2385  2385 D InsetsController: show(ime(), fromIme=true)
+12-27 13:35:57.398  2385  2385 D InputMethodManager: showSoftInput() view=l.ۦۢۧۨ{f65bd7f VFED.V... .F...... 0,3-1920,817 #7f090418 app:id/MT_Protector aid=1073741824} flags=0 reason=SHOW_SOFT_INPUT
+12-27 13:35:57.461  2385  2385 D InsetsController: show(ime(), fromIme=true)
+12-27 13:36:32.508  2385  2385 I DecorView: DecorView, window mode: 1
+12-27 13:36:32.538  2385  2385 I DecorView: DecorView, window mode: 1
+12-27 13:36:38.854  2385  2385 D InputMethodManager: showSoftInput() view=l.۫ۨۥ{fd08725 VFED...L. .F.P..ID 0,38-1920,804 #7f090461 app:id/MT_Protector aid=1073741826} flags=0 reason=SHOW_SOFT_INPUT
+12-27 13:36:38.924  2385  2385 D InsetsController: show(ime(), fromIme=true)
+12-27 13:36:39.166  2385  2385 D InputMethodManager: showSoftInput() view=l.۫ۨۥ{fd08725 VFED...L. .F.P..ID 0,38-1920,726 #7f090461 app:id/MT_Protector aid=1073741826} flags=0 reason=SHOW_SOFT_INPUT
+12-27 13:36:39.197  2385  2385 D InsetsController: show(ime(), fromIme=true)
+12-27 13:37:36.625  2385  2385 D InputMethodManager: showSoftInput() view=l.ۦۢۧۨ{f65bd7f VFED.V... .F...... 0,3-1920,817 #7f090418 app:id/MT_Protector aid=1073741824} flags=0 reason=SHOW_SOFT_INPUT
+12-27 13:37:36.693  2385  2385 D InsetsController: show(ime(), fromIme=true)
+12-27 13:37:37.545  2385  2385 D InputMethodManager: showSoftInput() view=l.ۦۢۧۨ{f65bd7f VFED.V... .F...... 0,3-1920,739 #7f090418 app:id/MT_Protector aid=1073741824} flags=0 reason=SHOW_SOFT_INPUT
+12-27 13:37:37.550  2385  2385 D InsetsController: show(ime(), fromIme=true)
+12-27 13:37:52.173  2385  2385 I DecorView: DecorView, window mode: 1
+12-27 13:37:52.195  2385  2385 I DecorView: DecorView, window mode: 1
+12-27 13:39:00.418  2385  2385 I DecorView: DecorView, window mode: 1
+12-27 13:39:00.453  2385  2385 I DecorView: DecorView, window mode: 1
+12-27 13:39:17.580  5189  5189 I cat     : type=1400 audit(0.0:811): avc: denied { read } for name="model" dev="sysfs" ino=19 scontext=u:r:untrusted_app:s0:c82,c256,c512,c768 tcontext=u:object_r:sysfs:s0 tclass=file permissive=1 app=bin.mt.plus
+12-27 13:39:17.580  5189  5189 I cat     : type=1400 audit(0.0:812): avc: denied { open } for path="/sys/firmware/devicetree/base/model" dev="sysfs" ino=19 scontext=u:r:untrusted_app:s0:c82,c256,c512,c768 tcontext=u:object_r:sysfs:s0 tclass=file permissive=1 app=bin.mt.plus
+12-27 13:39:17.586  5191  5191 I ls      : type=1400 audit(0.0:813): avc: denied { read } for name="base" dev="sysfs" ino=13 scontext=u:r:untrusted_app:s0:c82,c256,c512,c768 tcontext=u:object_r:sysfs:s0 tclass=dir permissive=1 app=bin.mt.plus
+12-27 13:39:17.586  5191  5191 I ls      : type=1400 audit(0.0:814): avc: denied { open } for path="/sys/firmware/devicetree/base" dev="sysfs" ino=13 scontext=u:r:untrusted_app:s0:c82,c256,c512,c768 tcontext=u:object_r:sysfs:s0 tclass=dir permissive=1 app=bin.mt.plus
+12-27 13:39:17.586  5191  5191 I ls      : type=1400 audit(0.0:815): avc: denied { getattr } for path="/sys/firmware/devicetree/base/#address-cells" dev="sysfs" ino=17 scontext=u:r:untrusted_app:s0:c82,c256,c512,c768 tcontext=u:object_r:sysfs:s0 tclass=file permissive=1 app=bin.mt.plus
+12-27 13:39:17.586  5191  5191 I ls      : type=1400 audit(0.0:816): avc: denied { getattr } for path="/sys/firmware/devicetree/base/compatible" dev="sysfs" ino=15 scontext=u:r:untrusted_app:s0:c82,c256,c512,c768 tcontext=u:object_r:sysfs_dev:s0 tclass=file permissive=1 app=bin.mt.plus
+12-27 13:39:17.703  5193  5193 I tar     : type=1400 audit(0.0:817): avc: denied { read } for name="compatible" dev="sysfs" ino=15 scontext=u:r:untrusted_app:s0:c82,c256,c512,c768 tcontext=u:object_r:sysfs_dev:s0 tclass=file permissive=1 app=bin.mt.plus
+12-27 13:39:17.703  5193  5193 I tar     : type=1400 audit(0.0:818): avc: denied { open } for path="/sys/firmware/devicetree/base/compatible" dev="sysfs" ino=15 scontext=u:r:untrusted_app:s0:c82,c256,c512,c768 tcontext=u:object_r:sysfs_dev:s0 tclass=file permissive=1 app=bin.mt.plus
+12-27 13:39:17.793  5202  5202 I dmesg   : type=1400 audit(0.0:819): avc: denied { syslog_read } for scontext=u:r:untrusted_app:s0:c82,c256,c512,c768 tcontext=u:r:kernel:s0 tclass=system permissive=1 app=bin.mt.plus
