@@ -12,7 +12,7 @@
 BH1002 已能稳定运行 **U-Boot 2026.07 + Linux 7.3.6 主线 + Armbian 26.11.3 (resolute / GNOME)**：
 两路 HDMI OUT 出图且**两路音频均可用**（手动脚本切换默认输出）、GPU panthor/PanVK、WiFi+蓝牙、
 有线千兆、eMMC、ES8388 音频、RTC、电源/温控/调频等都已工作，
-并制作了 8.02GiB 的一体化整包固件镜像。遗留问题集中在 **HDMI IN、Type-C USB3、M.2 B-key（5G/NVMe 槽）**。
+并制作了 7.04GiB 的一体化整包固件镜像。遗留问题集中在 **HDMI IN、Type-C USB3、M.2 B-key（5G/NVMe 槽）**。
 
 ## 功能矩阵
 
@@ -51,7 +51,7 @@ BH1002 已能稳定运行 **U-Boot 2026.07 + Linux 7.3.6 主线 + Armbian 26.11.
 | 内核 | Linux 7.3.6-edge-rockchip64（Armbian 源）；dtb `rk3588-bh1002.dtb`（sha256 `e0d72359…`） |
 | rootfs | Armbian 26.11.3 resolute（Ubuntu 26.04）+ GNOME；`armbi_root` UUID `1e6a19a7-3428-48e6-8174-214f05b44acf` |
 | 板子账号 | `root` / `bh1002`，密码均 `123456`（`bh1002` 在 adm/sudo/video/render 等组） |
-| 整包 img | 本地 `bh1002-armbian-26.11.3-full.img`（8.02 GiB，sha256 `e5bb66379f579ba6fdccc57ea350f2cc128cab1daac5108576d55b0a04da482a`），布局：GPT + 16MiB 引导间隙 + 8GiB ext4 根分区，首启自动扩满 eMMC |
+| 整包 img | 本地 `bh1002-armbian-26.11.3-full-7g.img`（7.04 GiB，sha256 `58950159cdc13154b4b3adc04b2c1bf409c66587ccf2ce71d7272173d01fde8c`），布局：GPT + 16MiB 引导间隙 + 7GiB ext4 根分区，首启自动扩满 eMMC |
 
 ## 下一步可选项
 

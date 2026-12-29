@@ -81,7 +81,7 @@ U-Boot 2026.07 板级文件、Armbian rootfs 定制层与整包镜像制作说�
   USB AX88179A 网卡（被 cdc_ncm 占用 NO-CARRIER，未使用可忽略）
 - **收尾项已完成**：首次开机向导已还原（`.not_logged_in_yet` 流程）、已安装 `mesa-vulkan-drivers`（PanVK 可用）、
   已卸载预装镜像中不需要的 `gpsd-clients`（xgps / xgpsspeed 等）、两路 HDMI OUT 音频已修通并以手动脚本切换默认输出
-- **整包固件 img**：已制作 8.02 GiB 单文件可启动镜像（见 `armbian/README.md`，不入库）
+- **整包固件 img**：已制作 7.04 GiB 单文件可启动镜像（见 `armbian/README.md`，不入库）
 
 逐项状态、证据与后续见 [docs/STATUS.md](docs/STATUS.md)。
 
@@ -110,7 +110,7 @@ BootROM → MiniLoader（厂商 loader，Maskrom 刷写用）
 | 内核 | Linux 7.3.6 mainline（`7.3.6-edge-rockchip64`），板级 dts `rk3588-bh1002.dts` |
 | rootfs | Armbian 26.11.3 resolute（Ubuntu 26.04 用户态）GNOME 桌面，基于 Armbian 官方 unofficial 镜像二次配置 |
 | GPU / Vulkan | panthor 内核驱动 + Mesa 26.2.4 `mesa-vulkan-drivers`（driverName=panvk） |
-| 整包 img | `bh1002-armbian-26.11.3-full.img`，8.02 GiB，sha256 `e5bb6637…`（本地 `armbian/09-rootfs/`，未入库） |
+| 整包 img | `bh1002-armbian-26.11.3-full-7g.img`，7.04 GiB，sha256 `58950159…`（本地 `armbian/09-rootfs/`，未入库） |
 
 ## 许可与致谢
 

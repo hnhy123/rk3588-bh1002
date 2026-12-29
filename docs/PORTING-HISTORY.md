@@ -84,9 +84,10 @@
 - Vulkan：`apt update && apt install -y mesa-vulkan-drivers`（26.2.4，连带升级 mesa 26.0.8→26.2.4、libllvm 等）；
   `vulkaninfo --summary` 确认 `Mali-G610 MC4 / panvk`，Vulkan 1.4.354。
 - 移除不需要的预装包：`apt-get purge -y gpsd-clients`（移走 xgps、xgpsspeed、gpsmon、gpspipe 等）。
-- 整包固件 img：以 `official-rootfs.img` 为底扩到 8GiB，在宿主 chroot（宿主机同为 aarch64/resolute）中完成上面三项 +
-  更新当前 DTB / armbianEnv / fstab / bh1002 用户；取出板上 eMMC 前 16MiB（含 idbloader + U-Boot）做前缀，
-  `sfdisk` 重建 GPT（p1 8GiB），拼接成 `bh1002-armbian-26.11.3-full.img`（8.02GiB，sha256 `e5bb6637…`）；
+- 整包固件 img：以已收尾的 rootfs 为底，在宿主 chroot（宿主机同为 aarch64/resolute）中完成上面三项 +
+  更新当前音频内核/DTB / armbianEnv / fstab / bh1002 用户 + 预装 3 个桌面工具图标；保留前 16MiB 引导间隙
+  （含 idbloader + U-Boot 2026.07 FIT/BL31 v1.48），`resize2fs` 缩到 7GiB 分区后用 `sfdisk` 重建 GPT，
+  得到 `bh1002-armbian-26.11.3-full-7g.img`（7.04GiB，sha256 `58950159…`）；
   首启由 `armbian-resize-filesystem` 自动扩满 eMMC，然后进 tty1 首次向导。
 
 ## 10. 两路 HDMI OUT 音频与手动切换定案（2026-12-28 晚 ~ 12-29 00:35）
@@ -114,3 +115,7 @@
     找对应 sink（缺则延后重启 wireplumber 补建）→ `wpctl set-default`；`env -u DBUS_SESSION_BUS_ADDRESS` 消除 RTKit 警告；
     PipeWire 配置 `/etc/wireplumber/wireplumber.conf.d/60-bh1002-hdmi-audio.conf` 匹配 `platform-dp1-sound`（优先级 2000）。
   - 用法：换 HDMI 口、等画面出来后执行一次 `bh1002-audio-switch`，零竞态、不卡死；实测切到 `alsa_output.platform-dp1-sound`，`pw-play` rc=0。
+- **并入整包固件（2026-12-29 16:00）**：从干净源码重编「纯音频定稿内核+DTB」（只含 `dw-dp.c`/`clk-rk3588.c`/`rockchip_i2s_tdm.c` 三处音频改动，
+  关掉 HDMI RX 实验配置并剔除对应 DTS 节点，`LOCALVERSION=-edge-rockchip64`），连同 WirePlumber
+  `60-bh1002-hdmi-audio.conf` 与 `bh1002-audio-switch.sh` 桌面图标一起做进 7GiB 整包
+  `bh1002-armbian-26.11.3-full-7g.img`（见 [armbian/README.md](../armbian/README.md)）；刷写完桌面菜单即含 3 个工具图标。

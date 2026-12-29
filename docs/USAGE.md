@@ -68,15 +68,15 @@ cd u-boot-2026.07
 # 1. 进入下载模式（Maskrom）后先下 loader（MiniLoaderAll.bin）
 rkdeveloptool db MiniLoaderAll.bin
 
-# 2A. 整包 Armbian 镜像（8.02GiB，GPT + 引导 + rootfs 一体）
-rkdeveloptool wl 0 bh1002-armbian-26.11.3-full.img
+# 2A. 整包 Armbian 镜像（7.04GiB，GPT + 引导 + rootfs 一体）
+rkdeveloptool wl 0 bh1002-armbian-26.11.3-full-7g.img
 
 # 2B. 分开刷（等价，注意偏移）
 rkdeveloptool wl 0x40   out/idbloader.img          # LBA 0x40 (32KiB)
 rkdeveloptool wl 0x4000 out/u-boot.itb             # LBA 0x4000 (512KiB)
 #    rootfs 分区从 LBA 0x8000 (16MiB) 起
 # 或板子系统内：
-dd if=bh1002-armbian-26.11.3-full.img of=/dev/mmcblk0 bs=4M conv=fsync
+dd if=bh1002-armbian-26.11.3-full-7g.img of=/dev/mmcblk0 bs=4M conv=fsync
 
 # 3. 复位
 rkdeveloptool rd
@@ -96,7 +96,7 @@ rkdeveloptool rd
 | --- | --- |
 | `firmware_no_userdata.img` | 9,124,708,352 B（≈8.5GiB），LBA 0 到 super 末尾，sha256 `8ae9f62559c5c6ec915d83105fbc6114b156c754ba43d94bd67803f5d9d31849` |
 | `BH1002-img/*.img` | 14 个分区散装备份（super.img 5.96GB、boot.img 64MB、recovery.img …） |
-| `bh1002-armbian-26.11.3-full.img` | Armbian 整包（8.02GiB，sha256 `e5bb6637…`），内容 = 当前板子系统状态（含首次向导标志、PanVK、无 gpsd-clients） |
+| `bh1002-armbian-26.11.3-full-7g.img` | Armbian 整包（7.04GiB，sha256 `58950159…`），内容 = 定稿系统状态（含两路 HDMI OUT 音频修复内核/DTB、首次向导标志、PanVK、无 gpsd-clients、3 个桌面工具图标） |
 
 原厂分区布局：`security/uboot/trust/misc/dtbo/vbmeta/boot/recovery/backup/cache/metadata/extra/baseparameter/super/userdata`；
 boot 分区 LBA `0xC800`（64MiB），uboot 分区 LBA `0x4000`（4MiB），idb 起始 LBA `0x40`。

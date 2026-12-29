@@ -85,7 +85,7 @@ directly with [`kernel-7.3/build-dtb.sh`](kernel-7.3/build-dtb.sh) and
 - **Working**: dual HDMI output (1920×1080) with **both HDMI OUT audio paths working** (manual default-sink switch script, see `docs/HDMI-OUT-AUDIO.md`), GPU panthor (+ PanVK Vulkan 1.4, Mesa 26.2.4), eMMC HS400, gigabit Ethernet + WiFi + Bluetooth, ES8388 audio, RTC, accelerometer, 49 regulators, cpufreq/thermal, USB-A (USB3.1 hub), Type-C USB2, HID input.
 - **Not finished / known issues**: HDMI IN (no mainline `rk3588-hdmirx` driver), Type-C USB3 (no mainline HUSB311 driver + SS path stays in RxDetect), M.2 B-key (DTS currently SATA mode; PCIe test needs correct GPIO3_PD1 reset; earlier trial caused a boot hang and was rolled back), USB AX88179A NIC (claimed by `cdc_ncm`, NO-CARRIER; ignored).
 - **Final touches done**: first-boot wizard restored (`.not_logged_in_yet` flow), `mesa-vulkan-drivers` installed (PanVK available), unnecessary `gpsd-clients` (xgps / xgpsspeed etc.) purged, both HDMI OUT audio paths fixed with a manual default-output switch script.
-- **Full disk image**: 8.02 GiB single-file bootable image built (see `armbian/README.md`, not committed).
+- **Full disk image**: 7.04 GiB single-file bootable image built (see `armbian/README.md`, not committed).
 
 See [docs/STATUS.md](docs/STATUS.md) for per-item status and evidence.
 
@@ -114,7 +114,7 @@ Serial console: `uart2m0` (GPIO0_B5/B6, `serial@feb50000`), 1500000 8N1,
 | Kernel | Linux 7.3.6 mainline (`7.3.6-edge-rockchip64`), board DTS `rk3588-bh1002.dts` |
 | rootfs | Armbian 26.11.3 resolute (Ubuntu 26.04 userland) GNOME, customised from the official Armbian unofficial image |
 | GPU / Vulkan | panthor kernel driver + Mesa 26.2.4 `mesa-vulkan-drivers` (`driverName=panvk`) |
-| Full image | `bh1002-armbian-26.11.3-full.img`, 8.02 GiB, sha256 `e5bb6637…` (local only, not committed) |
+| Full image | `bh1002-armbian-26.11.3-full-7g.img`, 7.04 GiB, sha256 `58950159…` (local only, not committed) |
 
 ## License and credits
 
