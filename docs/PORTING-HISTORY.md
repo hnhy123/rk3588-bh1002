@@ -43,7 +43,7 @@
   - 装 `rk3588-bh1002.dtb`；`armbianEnv.txt` 设 `fdtfile=rockchip/rk3588-bh1002.dtb`、`extraargs=cma=256M cfg80211.ieee80211_regdom=CN`、`rootdev=UUID=1e6a19a7-…`；
   - hostname/Board=bh1002；root 密码 `123456`；建用户 `bh1002/123456`（GDM 禁止 root 图形登录）；
   - 清理预装镜像中不属于本板的专属脚本/服务；rootfs 首启自动扩到 115G。
-- GPT：单分区 `armbi_root` @ LBA `0x8000`（16MiB 起），到 eMMC 末尾；刷写 = GPT 头(34 扇区@0) + `official-rootfs.img`(7GiB@0x8000) + GPT 尾(33 扇区@尾部) → 自动启动进入 Armbian。
+- GPT：单分区 `armbi_root` @ LBA `0x8000`（16MiB 起），到 eMMC 末尾；刷写 = GPT 头(34 扇区@0) + rootfs ext4 分区镜像(7GiB@0x8000) + GPT 尾(33 扇区@尾部) → 自动启动进入 Armbian。
 
 ## 5. 显示：两路 HDMI OUT
 

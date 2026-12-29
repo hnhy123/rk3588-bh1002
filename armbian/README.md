@@ -32,6 +32,18 @@ BH1002 运行 **Armbian 26.11.3 resolute**（Ubuntu 26.04 用户态，GNOME 桌�
     `rotate-screen.desktop`（旋转屏幕）、`bh1002-audio-switch.desktop`（HDMI音频切换），对应脚本在 `/usr/local/bin/`；
     刷完整包进桌面菜单即可见，`/etc/polkit-1/rules.d/` 下的免密规则仅对 `cpu_perf.sh` 放行
 
+## 通用收尾 rootfs 基线（可复用到其它 RK3588 板）
+
+- 产物（本地，不入库）：`armbian-26.11.3-generic-rootfs.img`
+  - 纯 ext4 分区镜像，7,536,115,712 字节（7.02 GiB，1839872 个 4K 块），volume name `armbi_root`，
+    sha256 `19fd9e9890aff3067a18f53bbd5681c3a796add823e26a6d1b9f03e382700147`
+  - 内容 = Armbian 26.11.3 resolute 官方 rootfs + **通用收尾**：还原首次开机向导
+    （`/root/.not_logged_in_yet`、`default.target → multi-user.target`、firstlogin timer）、
+    安装 `mesa-vulkan-drivers`（PanVK）、`apt purge gpsd-clients`（无 xgps / xgpsspeed / gpsmon / gpspipe）、
+    `/etc/fstab` 加 `commit=15`、预装 2 个通用桌面工具图标（`cpu_perf`、`rotate-screen` + polkit 免密规则）
+  - **不含**任何板级专属内容：无 BH1002 的 DTB / 音频内核 / WirePlumber HDMI 配置 / HDMI 音频切换图标；
+    `/boot` 保留上游默认内核与 dtb，复用时按目标板替换 DTB、内核、`armbianEnv.txt` 中的 `fdtfile`/`rootdev` 即可
+
 ## 整包固件镜像（单文件，可整盘烧写）
 
 - 产物（本地，不入库）：`bh1002-armbian-26.11.3-full-7g.img`
@@ -48,7 +60,7 @@ BH1002 运行 **Armbian 26.11.3 resolute**（Ubuntu 26.04 用户态，GNOME 桌�
 ### 如何重做这份整包 img
 
 1. 取已收尾的旧整包 rootfs 分区（含首次向导、PanVK、已清 `gpsd-clients`、BH1002 用户）作为底，
-   或取 `official-rootfs.img`（7.02GiB ext4 分区镜像）后在 chroot 内补齐收尾项。
+   或取通用收尾基线 `armbian-26.11.3-generic-rootfs.img`（7.02GiB ext4 分区镜像，含通用收尾但不带板级文件）后在 chroot 内加板级内容。
 2. 挂载 loop 后 chroot 进 rootfs（宿主需同为 arm64，或配 qemu-user-static + binfmt）：
    - 写入纯音频定稿内核 `vmlinuz-7.3.6-edge-rockchip64` 与 `rk3588-bh1002.dtb`（见 `../kernel-7.3/`）
    - 写入 `/etc/wireplumber/wireplumber.conf.d/60-bh1002-hdmi-audio.conf`
