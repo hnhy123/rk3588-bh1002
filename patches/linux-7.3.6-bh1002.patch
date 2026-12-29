@@ -36,7 +36,7 @@ index 0000000..6d250e5
 + *  - vendor runtime device tree (Android 5.10): armbian/02-dts/runtime-android.dts
 + *  - mainline RK3588 boards, mainly rk3588-evb1-v10.dts (RK806 PMIC, USB, eMMC, USBDP PHY)
 + *
-+ * Hardware summary (see armbian/06-really-ref/BOARD-DIFF.md):
++ * Hardware summary (see docs/hardware-inventory.md):
 + *  - SoC: RK3588, 8GB LPDDR4X, 8-core (4x A55 + 2x A76 + 2x A76), Mali-G610, NPU
 + *  - PMIC: RK806 @ SPI2 (feb20000) + RK8602@i2c0 0x42 + RK8603@i2c0 0x43 for CPU big cores
 + *  - Console: uart2 (serial@feb50000), pinctrl uart2m0_xfer (GPIO0_B5/B6), 1500000 8N1

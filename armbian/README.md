@@ -5,7 +5,7 @@ BH1002 运行 **Armbian 26.11.3 resolute**（Ubuntu 26.04 用户态，GNOME 桌�
 
 ## 基础 rootfs
 
-- 来源：Armbian 官方 unofficial **Really** 镜像（Really TVI2340R 机，同为 RK3588 / 26.11.3 / kernel 7.3.6-edge-rockchip64 / GNOME）。
+- 来源：Armbian 官方 unofficial 镜像（26.11.3 resolute / kernel 7.3.6-edge-rockchip64 / GNOME，RK3588）。
 - 改造成 BH1002 的内容：
   - `/boot/dtb-7.3.6-edge-rockchip64/rockchip/rk3588-bh1002.dtb`（当前版本 sha256 `e0d72359…`）
   - `/boot/armbianEnv.txt`：`fdtfile=rockchip/rk3588-bh1002.dtb`、`rootdev=UUID=1e6a19a7-3428-48e6-8174-214f05b44acf`、
@@ -13,7 +13,7 @@ BH1002 运行 **Armbian 26.11.3 resolute**（Ubuntu 26.04 用户态，GNOME 桌�
   - `/etc/fstab`：`UUID=1e6a19a7-… / ext4 defaults,errors=remount-ro,commit=15 0 1`
   - hostname/board：`bh1002`；root 密码 `123456`；用户 `bh1002`（uid 1000，密码 `123456`，组
     adm,dialout,cdrom,floppy,sudo,audio,video,plugdev,input,render,netdev,scanner,bluetooth）
-  - 删除 Really 专属服务；SSH + serial-getty@ttyS2 正常；rootfs 单分区 `armbi_root` 首启自动扩容到 115G
+  - 清理预装镜像中不属于本板的专属服务；SSH + serial-getty@ttyS2 正常；rootfs 单分区 `armbi_root` 首启自动扩容到 115G
 - 收尾改动（已包含在整包 img 中）：
   - **首次开机向导**：`/root/.not_logged_in_yet` 存在；`default.target → multi-user.target`；
     `armbian-local-firstlogin-gdm.timer` 已启用。下次启动时 GDM 因 `ConditionPathExists=!/root/.not_logged_in_yet`
@@ -22,7 +22,11 @@ BH1002 运行 **Armbian 26.11.3 resolute**（Ubuntu 26.04 用户态，GNOME 桌�
   - **Vulkan / PanVK**：安装 `mesa-vulkan-drivers` 26.2.4-1ubuntu1~26.04.1（连带 mesa 栈升到 26.2.4）；
     ICD `/usr/share/vulkan/icd.d/panfrost_icd.json`（`libvulkan_panfrost.so`）；
     `vulkaninfo --summary` → `Mali-G610 MC4` / `panvk` / Vulkan 1.4.354
-  - **卸载 Really 残留**：`apt-get purge gpsd-clients`（xgps / xgpsspeed / gpsmon / gpspipe 等）；gpsd/gpsd-tools 保留
+  - **卸载不需要的预装包**：`apt-get purge gpsd-clients`（xgps / xgpsspeed / gpsmon / gpspipe 等）；gpsd/gpsd-tools 保留
+  - **两路 HDMI OUT 音频与手动切换**：PipeWire 配置 `/etc/wireplumber/wireplumber.conf.d/60-bh1002-hdmi-audio.conf`
+    （匹配 `platform-dp1-sound`，优先级 2000）；手动脚本 `/usr/local/bin/bh1002-audio-switch`（root 执行，不常驻、
+    不监听热插拔），换 HDMI 口、等画面出来后执行一次即可切默认输出；自动切换（轮询守护 / udev 规则）因与内核
+    HPD 冲突导致卡死已全部停用。详见 `../docs/HDMI-OUT-AUDIO.md`
 
 ## 整包固件镜像（单文件，可整盘烧写）
 

@@ -1,9 +1,0 @@
-verbosity=4
-bootlogo=false
-overlay_prefix=rockchip-rk3588
-fdtfile=rockchip/rk3588-really.dtb
-reallylog_enabled=no
-extraargs=cma=512M cfg80211.ieee80211_regdom=CN  fbcon=rotate:3 systemd.show_status=no
-rootdev=UUID=1e6a19a7-3428-48e6-8174-214f05b44acf
-rootfstype=ext4
-usbstoragequirks=0x2537:0x1066:u,0x2537:0x1068:u

@@ -1,9 +1,9 @@
-> **2026-12-27 更新（已对齐 really 参考机并完成编译）**
-> - U-Boot 已改用 really 同款 **v2026.07**（commit ece349a…）+ BL31 v1.48 + DDR v1.20_20250926，
->   defconfig 直接沿用 really 的 `u-boot-defconfig-target-1`（仅改 DEVICE_TREE/FDT_FILE/LOCALVERSION）。
+> **2026-12-27 更新（已完成编译与刷写）**
+> - U-Boot 已改用 mainline **v2026.07**（commit ece349a…）+ BL31 v1.48 + DDR v1.20_20250926，
+>   板级 defconfig `bh1002-rk3588_defconfig` 基于通用 `TARGET_EVB_RK3588` 配置裁剪。
 > - 产物在 `../u-boot-2026.07/`：`u-boot-rockchip.bin` / `idbloader.img` / `u-boot.itb`。
 > - 刷写改为：`rkdeveloptool wl 0x40 ../u-boot-2026.07/u-boot-rockchip.bin`（FIT 自动落在 LBA 0x4000，与原厂分区吻合）。
-> - 板级差异与内核 dts 对齐方法见 `./BOARD-DIFF.md`。
+> - 板级差异与内核 dts 对齐方法见 `./PORTING-PLAYBOOK.md`。
 
 # 换 mainline U-Boot 方案（BH1002 / RK3588）
 

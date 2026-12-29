@@ -1,6 +1,6 @@
 # 当前实际进展
 
-记录时间：2026-12-27。依据：各目录文档、板子实测串口/SSH 日志与备份镜像。
+记录时间：2026-12-29（截至 00:35 手动切换方案收尾）。依据：各目录文档、板子实测串口/SSH 日志与备份镜像。
 
 证据等级：
 - **实测**：有板子上的寄存器读数、串口日志、SSH 输出或枚举记录。
@@ -10,7 +10,8 @@
 ## 一句话结论
 
 BH1002 已能稳定运行 **U-Boot 2026.07 + Linux 7.3.6 主线 + Armbian 26.11.3 (resolute / GNOME)**：
-两路 HDMI OUT 出图、GPU panthor/PanVK、WiFi+蓝牙、有线千兆、eMMC、音频、RTC、电源/温控/调频等都已工作，
+两路 HDMI OUT 出图且**两路音频均可用**（手动脚本切换默认输出）、GPU panthor/PanVK、WiFi+蓝牙、
+有线千兆、eMMC、ES8388 音频、RTC、电源/温控/调频等都已工作，
 并制作了 8.02GiB 的一体化整包固件镜像。遗留问题集中在 **HDMI IN、Type-C USB3、M.2 B-key（5G/NVMe 槽）**。
 
 ## 功能矩阵
@@ -26,7 +27,10 @@ BH1002 已能稳定运行 **U-Boot 2026.07 + Linux 7.3.6 主线 + Armbian 26.11.
 | 有线网 | ✅ | **实测**：GMAC1 + RTL8211F，接口 `end0`，1 Gbps Full，DHCP 192.168.31.171/24，可 ping 外网 |
 | WiFi | ✅ | **实测**：AP6275P PCIe（`pcie2x1l0`，14e4:449d），NM 连接成功 192.168.31.12 |
 | 蓝牙 | ✅ | **实测**：UART9，hci0 UP |
-| 音频 | ✅ | **实测**：ES8388 @i2c7 + i2s0_8ch 声卡注册，headphone 检测可用 |
+| 音频（ES8388） | ✅ | **实测**：ES8388 @i2c7 + i2s0_8ch 声卡注册，headphone 检测可用 |
+| HDMI OUT #1 音频 | ✅ | **实测**：`card0 hdmi0`（I2S5 → dw-hdmi-qp codec），`aplay -D hw:0,0` rc=0、ELD 正常 |
+| HDMI OUT #2 音频 | ✅ | **实测**：`card2 RK3588 DP1`（SPDIF5 → dw-dp codec），`aplay -D hw:2,0` 10s 音频 10.008s rc=0；根因为 `CLKSEL_CON(126)` 硬件复位选错 SPDIF5 MCLK fracmux，详见 [HDMI-OUT-AUDIO.md](HDMI-OUT-AUDIO.md) |
+| 双 HDMI 默认输出切换 | ✅ 手动 | **实测**：自动切换（轮询守护 / udev 事件）与内核 HPD 冲突导致卡死，已全部停用；采用手动脚本 `bh1002-audio-switch`（不常驻/不监听热插拔），换口等画面出来后执行一次，`pw-play` rc=0 |
 | RTC / 加速度计 | ✅ | **实测**：HYM8563 @i2c6 0x51；mxc6655xa @i2c1 0x15 |
 | 电源 / 调频 / 温控 | ✅ | **实测**：RK806 + RK8602/8603，49 路 regulator，三簇 cpufreq/thermal 正常 |
 | USB-A (USB3.1 Hub) | ✅ | **实测**：`usb_host1_xhci`（fc400000）带 USB3.1 Hub，5000M 设备（AX88179 等）可枚举 5G |

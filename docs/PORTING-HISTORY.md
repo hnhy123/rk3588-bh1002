@@ -1,7 +1,7 @@
 # 移植与排障记录（BH1002 / RK3588）
 
 按时间记录从原厂 Android 12 到 Armbian 主线系统的关键步骤、坑与结论，细节指向各目录文档。
-日期均为 2026-12-26 / 12-27。
+日期为 2026-12-26 / 12-27，音频收尾延续至 12-29 00:35。
 
 ## 0. 设备识别与备份
 
@@ -23,9 +23,8 @@
 ## 2. 串口与 U-Boot 2026.07
 
 - 调试串口是 **uart2**（`serial@feb50000`），原厂 fiq-debugger 用 `uart2m0_xfer`（GPIO0_B5/B6）；最初板级 dts 误配 m1（GPIO4_C0/C1）导致 U-Boot 起来后串口无输出。修正为 `uart2m0_xfer` 后 1500000 8N1 正常出现 `=>`。
-- 对齐同系参考机 Really TVI2340R（另一台 RK3588，`Junklords/rk3588_livedeck_really`，Armbian 26.11.3 + kernel 7.3.6 + U-Boot 2026.07）：
-  - U-Boot v2026.07（commit `ece349a…`），rkbin **BL31 v1.48**、DDR **lp4 2112MHz / lp5 2400MHz v1.20_20250926**；
-  - defconfig 复制 really 的配置改 `DEVICE_TREE/FDT_FILE/LOCALVERSION` → `bh1002-rk3588_defconfig`；
+- 采用 mainline U-Boot v2026.07（commit `ece349a…`）+ rkbin **BL31 v1.48**、DDR **lp4 2112MHz / lp5 2400MHz v1.20_20250926**：
+  - 板级 defconfig `bh1002-rk3588_defconfig` 基于通用 `TARGET_EVB_RK3588` 配置按 BH1002 硬件裁剪（设 `DEFAULT_DEVICE_TREE/FDT_FILE/LOCALVERSION`）；
   - 新增 `dts/upstream/src/arm64/rockchip/rk3588-bh1002.dts`（uart2m0 + sdhci eMMC + 固定供电）与 `arch/arm/dts/rk3588-bh1002-u-boot.dtsi`；
   - 产物：`u-boot-rockchip.bin` 9,630,720 B（idbloader@0x0 + u-boot.itb@0x7f8000）；从 LBA 0x40 写入时 FIT 正好落 LBA 0x4000，与原厂 uboot 分区对齐。
 - 构建依赖绕过：本机 python3 默认版本与 libfdt ABI 不匹配，使用 `/tmp/ubpy` 指向系统 python3、`/tmp/ubdeps` 提供 libfdt/gnutls 头；`DTC=/usr/bin/dtc` 跳过 scripts/dtc（缺 swig）。
@@ -40,10 +39,10 @@
 
 ## 4. Armbian rootfs 与刷机
 
-- rootfs 源自 Armbian 官方 unofficial Really 镜像（26.11.3 resolute / GNOME），改配置后写入 eMMC：
+- rootfs 基于 Armbian 官方 unofficial 镜像（26.11.3 resolute / GNOME），按 BH1002 改配置后写入 eMMC：
   - 装 `rk3588-bh1002.dtb`；`armbianEnv.txt` 设 `fdtfile=rockchip/rk3588-bh1002.dtb`、`extraargs=cma=256M cfg80211.ieee80211_regdom=CN`、`rootdev=UUID=1e6a19a7-…`；
   - hostname/Board=bh1002；root 密码 `123456`；建用户 `bh1002/123456`（GDM 禁止 root 图形登录）；
-  - 删 Really 专属脚本/服务；rootfs 首启自动扩到 115G。
+  - 清理预装镜像中不属于本板的专属脚本/服务；rootfs 首启自动扩到 115G。
 - GPT：单分区 `armbi_root` @ LBA `0x8000`（16MiB 起），到 eMMC 末尾；刷写 = GPT 头(34 扇区@0) + `official-rootfs.img`(7GiB@0x8000) + GPT 尾(33 扇区@尾部) → 自动启动进入 Armbian。
 
 ## 5. 显示：两路 HDMI OUT
@@ -84,8 +83,34 @@
   重启后 tty1（root 自动登录）进入 `armbian-firstlogin` 文本向导，完成后向导自动起 gdm3，timer 服务切 graphical。
 - Vulkan：`apt update && apt install -y mesa-vulkan-drivers`（26.2.4，连带升级 mesa 26.0.8→26.2.4、libllvm 等）；
   `vulkaninfo --summary` 确认 `Mali-G610 MC4 / panvk`，Vulkan 1.4.354。
-- 移除 Really 残留：`apt-get purge -y gpsd-clients`（移走 xgps、xgpsspeed、gpsmon、gpspipe 等）。
+- 移除不需要的预装包：`apt-get purge -y gpsd-clients`（移走 xgps、xgpsspeed、gpsmon、gpspipe 等）。
 - 整包固件 img：以 `official-rootfs.img` 为底扩到 8GiB，在宿主 chroot（宿主机同为 aarch64/resolute）中完成上面三项 +
   更新当前 DTB / armbianEnv / fstab / bh1002 用户；取出板上 eMMC 前 16MiB（含 idbloader + U-Boot）做前缀，
   `sfdisk` 重建 GPT（p1 8GiB），拼接成 `bh1002-armbian-26.11.3-full.img`（8.02GiB，sha256 `e5bb6637…`）；
   首启由 `armbian-resize-filesystem` 自动扩满 eMMC，然后进 tty1 首次向导。
+
+## 10. 两路 HDMI OUT 音频与手动切换定案（2026-12-28 晚 ~ 12-29 00:35）
+
+两路 HDMI 输出在出图之后进一步补齐了音频，最终均实测出声，默认输出采用手动脚本切换。
+完整根因、内核/DTS 改动与验证见 [HDMI-OUT-AUDIO.md](HDMI-OUT-AUDIO.md)。
+
+- **HDMI OUT #2（DP1 → IT6563FN）音频根因**：RK3588 `CLKSEL_CON(126)` bits[1:0] 硬件复位值为 1，
+  使 `clk_spdif5_dp1` 选中被门控关闭的 frac 时钟，SPDIF5 无 MCLK → DP 音频发射器不消耗 DMA（`aplay` EIO、`hw_ptr` 卡住）。
+  内核 `clk_mux` 缓存父时钟为 index0，令 DT `assigned-clock-parents` 的 `clk_set_parent` 成为空操作，`clk_summary` 谎报 24.576MHz。
+- **三处最小改动**（回退到干净基线后按「一次只改一个变量」重修定案）：
+  1. `drivers/gpu/drm/bridge/synopsys/dw-dp.c`：移植 DP 音频支持（v13，SPDIF 播放 + ELD/HPD/audio ops）；
+  2. 板级 DTS：`&dp1` 加 `#sound-dai-cells = <1>`、`&spdif_tx5` 置 `okay`、新增 `dp1-sound` simple-audio-card
+     （mclk-fs=512，cpu=`&spdif_tx5`，codec=`&dp1 1`）；同时补齐 HDMI0 音频 `&i2s5_8ch` / `&hdmi0_sound`；
+  3. `drivers/clk/rockchip/clk-rk3588.c`：`clk_rk3588_probe()` 末尾强制
+     `writel((0x3<<16)|0x0, RK3588_CLKSEL_CON(126))`，日志 `SPDIF5_DP1: CON126=00000000`。
+- **验证**：`aplay -D hw:2,0 t10.wav` 10.008s rc=0、ELD GoBigger/DisplayPort/LPCM 2ch 48k、用户实测第二个 HDMI 口播放视频出声；
+  HDMI0 音频 `aplay -D hw:0,0` rc=0。
+- **双 HDMI 默认输出切换（放弃自动、定案手动）**：
+  - 轮询守护（每 1.5s 读 DRM `status`）与 udev 事件驱动（监听 `SUBSYSTEM=drm ACTION=change`）两种自动方案，
+    均因用户态操作 WirePlumber/ALSA 与内核 HPD（读 EDID/ELD、更新 connector）形成竞态导致板子卡死而停用；
+    延迟 4 秒再切仍卡死，证实不是时机问题。
+  - 停用项：`bh1002-hdmi-autoswitch.service` = inactive；`/etc/udev/rules.d/99-bh1002-hdmi-audio.rules` 改名 `.disabled`。
+  - 定案手动脚本 `/usr/local/bin/bh1002-audio-switch`（root 执行，不常驻、不监听热插拔）：检测当前连接的 HDMI/DP 口 →
+    找对应 sink（缺则延后重启 wireplumber 补建）→ `wpctl set-default`；`env -u DBUS_SESSION_BUS_ADDRESS` 消除 RTKit 警告；
+    PipeWire 配置 `/etc/wireplumber/wireplumber.conf.d/60-bh1002-hdmi-audio.conf` 匹配 `platform-dp1-sound`（优先级 2000）。
+  - 用法：换 HDMI 口、等画面出来后执行一次 `bh1002-audio-switch`，零竞态、不卡死；实测切到 `alsa_output.platform-dp1-sound`，`pw-play` rc=0。

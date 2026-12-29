@@ -17,7 +17,7 @@ make O=$PWD/../build-7.3.6 -j8 rockchip/rk3588-bh1002.dtb
 
 ## 当前覆盖范围（v1，2026-12-27）
 
-依据 `../android-dtb/runtime-android.dts` + 参考仓库 Junklords/rk3588_livedeck_really、rk3588_livedeck_chmayco 的 7.3 分支。
+依据 `../android-dtb/runtime-android.dts` 与 RK3588 主线参考板（rk3588-evb1-v10）独立整理。
 v1 已写入：
 - 串口：uart2 m0（GPIO0_B5/B6），1500000 8N1
 - PMIC：RK806 @ SPI2（21 路全量，含 DVS null）+ RK8602@i2c0 0x42 / RK8603@i2c0 0x43（CPU big0/big1）
@@ -38,8 +38,7 @@ v1 已写入：
   只需启用 dp1（pinctrl dp1m2_pins、vp1→dp1，usbdp_phy1 dp-lane-mux <2 3>）+ dp2hdmi 供电/复位（GPIO3_PD5 / GPIO0_PD5）。
   实测 card0-DP-1 connected/enabled、EDID 256B、1920x1080、fb0 1920x1080。两路 HDMI OUT 均已出图。
 - HDMI IN：hdmirx-controller fdee0000（rockchip,rk3588-hdmirx-ctrler），mainline 7.3.6 无驱动，未启用。
-- HUSB311 Type-C PD（i2c6 0x4e）：mainline 7.3.6 无 `hynetek,husb311` 驱动，
-  参考 really 仓库的 Armbian 补丁做法
+- HUSB311 Type-C PD（i2c6 0x4e）：mainline 7.3.6 无 `hynetek,husb311` 驱动，需自行移植或通过 Armbian 补丁补齐
 - 摄像头 OV50C40/AW8601：本机无
 - 触摸：本机无
 

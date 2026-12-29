@@ -55,7 +55,7 @@ directly with [`kernel-7.3/build-dtb.sh`](kernel-7.3/build-dtb.sh) and
 | `u-boot-2026.07/` | Mainline U-Boot 2026.07 (commit `ece349a`) BH1002 DTS/defconfig/dtsi, build script and notes |
 | `armbian/` | BH1002 Armbian 26.11.3 (resolute) rootfs customisation, full-image build notes and package list |
 | `patches/` | Git-format board support patches for Linux 7.3.6 and U-Boot v2026.07 |
-| `docs/` | Hardware inventory, partition table, boot chain analysis, runtime DTS analysis, porting guide, Really reference comparison, etc. |
+| `docs/` | Hardware inventory, partition table, boot chain analysis, runtime DTS analysis, porting guide, etc. |
 | `reports/` | dmesg/getprop/logcat/sysfs snapshots captured on vendor Android |
 | `scripts/` | Runtime capture scripts (Android side / host side) |
 
@@ -73,7 +73,7 @@ directly with [`kernel-7.3/build-dtb.sh`](kernel-7.3/build-dtb.sh) and
 | Display | Two HDMI outputs: ① native HDMI0 TX (`fde80000`, `dw_hdmi_qp`) ② DP1 (`fde60000`) → IT6563FN → HDMI; plus HDMI IN (`hdmirx@fdee0000`, no mainline driver). **No eDP/DSI panel, no touch** |
 | Ethernet | GMAC1 (`ethernet@fe1c0000`), RGMII-RXID, external RTL8211F @ MDIO1, 1 Gbps (interface `end0`) |
 | Wireless | AP6275P (BCM43752A2, PCIe `pcie2x1l0`, power enable GPIO0_C4 / reset GPIO1_B4) + Bluetooth (UART9) |
-| Audio | ES8388 @ i2c7 (plus HDMI0/DP0/DP1/HDMI-IN sound cards) |
+| Audio | ES8388 @ i2c7 + both HDMI OUT audio paths (HDMI0 `card0` I2S5→dw-hdmi-qp; DP1 `card2` SPDIF5→dw-dp), both verified working |
 | Power | RK806 (SPI2) + RK8602/RK8603 (i2c0), 49 regulators total; cpufreq/thermal working |
 | Other | RTC HYM8563 @ i2c6; accelerometer mxc6655xa @ i2c1; HUSB311 Type-C CC/PD @ i2c6 0x4e; ADC keys; eMMC; USB3.1 Hub (`usb_host1_xhci`); HID keyboard/mouse |
 | M.2 B-key | Populated with a 5G module on the stock unit; the slot uses PCIe 2.0 x1 (`pcie2x1l2`, shares `combphy0_ps` with SATA0). An NGFF SATA SSD was tested and does not enumerate (slot is not wired to SATA0) |
@@ -82,9 +82,9 @@ directly with [`kernel-7.3/build-dtb.sh`](kernel-7.3/build-dtb.sh) and
 ## Current status (summary)
 
 - **Boot**: self-built U-Boot 2026.07 + Linux 7.3.6-edge-rockchip64 (Armbian 26.11.3 resolute / GNOME) booting from eMMC.
-- **Working**: dual HDMI output (1920×1080), GPU panthor (+ PanVK Vulkan 1.4, Mesa 26.2.4), eMMC HS400, gigabit Ethernet + WiFi + Bluetooth, ES8388 audio, RTC, accelerometer, 49 regulators, cpufreq/thermal, USB-A (USB3.1 hub), Type-C USB2, HID input.
+- **Working**: dual HDMI output (1920×1080) with **both HDMI OUT audio paths working** (manual default-sink switch script, see `docs/HDMI-OUT-AUDIO.md`), GPU panthor (+ PanVK Vulkan 1.4, Mesa 26.2.4), eMMC HS400, gigabit Ethernet + WiFi + Bluetooth, ES8388 audio, RTC, accelerometer, 49 regulators, cpufreq/thermal, USB-A (USB3.1 hub), Type-C USB2, HID input.
 - **Not finished / known issues**: HDMI IN (no mainline `rk3588-hdmirx` driver), Type-C USB3 (no mainline HUSB311 driver + SS path stays in RxDetect), M.2 B-key (DTS currently SATA mode; PCIe test needs correct GPIO3_PD1 reset; earlier trial caused a boot hang and was rolled back), USB AX88179A NIC (claimed by `cdc_ncm`, NO-CARRIER; ignored).
-- **Final touches done**: first-boot wizard restored (`.not_logged_in_yet` flow), `mesa-vulkan-drivers` installed (PanVK available), vendor Really leftovers `gpsd-clients` (xgps / xgpsspeed etc.) purged.
+- **Final touches done**: first-boot wizard restored (`.not_logged_in_yet` flow), `mesa-vulkan-drivers` installed (PanVK available), unnecessary `gpsd-clients` (xgps / xgpsspeed etc.) purged, both HDMI OUT audio paths fixed with a manual default-output switch script.
 - **Full disk image**: 8.02 GiB single-file bootable image built (see `armbian/README.md`, not committed).
 
 See [docs/STATUS.md](docs/STATUS.md) for per-item status and evidence.
@@ -110,9 +110,9 @@ Serial console: `uart2m0` (GPIO0_B5/B6, `serial@feb50000`), 1500000 8N1,
 | Component | Version / source |
 | --- | --- |
 | U-Boot | mainline v2026.07 (commit `ece349ade2973e220f524ce59e59711cc919263f`), `2026.07_armbian-2026.07-bh1002` |
-| ATF / DDR | rkbin BL31 v1.48; DDR `rk3588_ddr_lp4_2112MHz_lp5_2400MHz_v1.20_20250926.bin` (aligned with the Really TVI2340R device) |
+| ATF / DDR | rkbin BL31 v1.48; DDR `rk3588_ddr_lp4_2112MHz_lp5_2400MHz_v1.20_20250926.bin` |
 | Kernel | Linux 7.3.6 mainline (`7.3.6-edge-rockchip64`), board DTS `rk3588-bh1002.dts` |
-| rootfs | Armbian 26.11.3 resolute (Ubuntu 26.04 userland) GNOME, customised from the Armbian unofficial Really image |
+| rootfs | Armbian 26.11.3 resolute (Ubuntu 26.04 userland) GNOME, customised from the official Armbian unofficial image |
 | GPU / Vulkan | panthor kernel driver + Mesa 26.2.4 `mesa-vulkan-drivers` (`driverName=panvk`) |
 | Full image | `bh1002-armbian-26.11.3-full.img`, 8.02 GiB, sha256 `e5bb6637…` (local only, not committed) |
 
@@ -122,5 +122,5 @@ Serial console: `uart2m0` (GPIO0_B5/B6, `serial@feb50000`), 1500000 8N1,
   port and may be freely referenced and reused.
 - Linux and U-Boot source are licensed under GPL-2.0; Rockchip rkbin binaries
   come from `armbian/rkbin`.
-- Reference device: `Junklords/rk3588_livedeck_really` (Armbian 26.11.3 / kernel
-  7.3.6-edge-rockchip64 / U-Boot 2026.07).
+- Board DTS and configuration are derived from the BH1002 vendor Android runtime
+  device tree and mainline RK3588 reference boards, prepared independently.

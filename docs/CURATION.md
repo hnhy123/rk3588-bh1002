@@ -28,7 +28,6 @@
 | `docs/boot-chain-and-layout.md`、`docs/dtb-dtbo-runtime-dts.md` | `armbian/01-analysis/` | 修改路径引用 |
 | `docs/runtime-analysis.md` | `armbian/04-runtime-capture/RUNTIME-ANALYSIS.md` | 修改路径引用 |
 | `docs/porting-guide.md`、`mainline-uboot-plan.md`、`materials-checklist.md`、`board-config-template.conf` | `armbian/03-porting/` | 原样/改引用（保留历史文档面貌） |
-| `docs/really-ref/` | `armbian/06-really-ref/` 的文本部分（BOARD-DIFF、README、armbianEnv、boot.cmd） | 未收录 9.6MB 的 really u-boot 二进制与 dts/dtb 大文件 |
 | `reports/android-snapshot/` | `armbian/资料/` 的文本（dmesg/getprop/logcat/sysfs/抓资料日志） | 未收录 10MB 的 `bh-runtime-dt.tar` 与 0 字节 `edid.bin` |
 | `docs/USAGE.md`、`STATUS.md`、`PORTING-HISTORY.md`、`CURATION.md`、`README.md` | 新写（依据各文档与 `.workbuddy/memory/` 工作日志） | |
 | `scripts/capture/` | `armbian/04-runtime-capture/` 的 2 个脚本 | 原样 |
@@ -40,10 +39,9 @@
 | Linux 7.3.6 完整源码树（`linux-7.3.6/` 或 tar.xz 162MB） | GB 级 | 第三方源码巨大；已打包为 `linux-7.3.6-bh1002.tar.xz`（含板级 DTS）挂在 [Releases](https://github.com/hnhy123/rk3588-bh1002/releases/tag/v26.11.3-bh1002)，也可从上游取 7.3.6 后应用 `patches/linux-7.3.6-bh1002.patch` |
 | U-Boot v2026.07 源码树（tar.gz 46MB） | 数百 MB | 已打包为 `u-boot-2026.07-bh1002.tar.xz`（含 defconfig/DTS/dtsi）挂在 Releases，也可从上游取 v2026.07 后应用 `patches/u-boot-2026.07-bh1002.patch` |
 | rkbin BL31 v1.48 / DDR blob（505KB） | 小但为第三方二进制 | 从 `armbian/rkbin` 对应版本获取；`u-boot-2026.07/build.sh` 会用到路径 |
-| rootfs 基础镜像 `official-rootfs.img`（7.02GiB）与 `bh1002-armbian-26.11.3-full.img`（8.02GiB） | > 7GB | GitHub 单文件 100MB 限制；基础 rootfs 来自 Armbian 26.11.3 resolute（Really 参考镜像或官方构建），整包由 `armbian/README.md` 的步骤生成 |
+| rootfs 基础镜像 `official-rootfs.img`（7.02GiB）与 `bh1002-armbian-26.11.3-full.img`（8.02GiB） | > 7GB | GitHub 单文件 100MB 限制；基础 rootfs 为 Armbian 26.11.3 resolute 官方构建，整包由 `armbian/README.md` 的步骤生成 |
 | 原厂 Android 备份 `BH1002-img/`（8.5GB）、`firmware_no_userdata.img`（8.5GB）、`super.img` 等 | > 8GB | 原厂固件版权与体积原因不入库；sha256 见 `docs/backup-hashes.txt` |
 | `.workbuddy/memory/` 工作日志 | — | 已提炼为 `docs/PORTING-HISTORY.md` |
-| `06-really-ref` 的二进制（really u-boot 9.6MB、dts/dtb 等） | ~11MB | 参考机资料，非本机源码；只保留文本对照 |
 
 ## 已知的链接/内容调整
 

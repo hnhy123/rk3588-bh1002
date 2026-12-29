@@ -9,6 +9,7 @@ U-Boot 2026.07 板级文件、Armbian rootfs 定制层与整包镜像制作说�
 - 怎么用这个仓库：[docs/USAGE.md](docs/USAGE.md)
 - 现在做到哪一步：[docs/STATUS.md](docs/STATUS.md)
 - 完整移植/排障史：[docs/PORTING-HISTORY.md](docs/PORTING-HISTORY.md)
+- 两路 HDMI OUT 音频与手动切换：[docs/HDMI-OUT-AUDIO.md](docs/HDMI-OUT-AUDIO.md)
 - 这个仓库是怎么整理出来的：[docs/CURATION.md](docs/CURATION.md)
 
 ## AI 辅助移植下一块板
@@ -30,7 +31,7 @@ U-Boot 2026.07 板级文件、Armbian rootfs 定制层与整包镜像制作说�
 | `u-boot-2026.07/` | 主线 U-Boot 2026.07（commit `ece349a`）的 BH1002 板级 dts/defconfig、构建脚本与说明 |
 | `armbian/` | BH1002 的 Armbian 26.11.3 (resolute) rootfs 修改说明、整包固件镜像制作与内容清单 |
 | `patches/` | Linux 7.3.6 / U-Boot v2026.07 的 BH1002 板级 git-format 补丁 |
-| `docs/` | 硬件清单、分区表、启动链分析、runtime DTS 分析、新板移植手册/差异表/AI 提示词、移植指南、really 参考机对照等 |
+| `docs/` | 硬件清单、分区表、启动链分析、runtime DTS 分析、新板移植手册/差异表/AI 提示词、移植指南等 |
 | `reports/` | 原厂 Android 运行态抓取的 dmesg/getprop/logcat/sysfs 快照 |
 | `scripts/` | 运行时资料抓取脚本、`compare-runtime-dts.py` runtime DTS 对比工具 |
 
@@ -63,7 +64,7 @@ U-Boot 2026.07 板级文件、Armbian rootfs 定制层与整包镜像制作说�
 | 显示 | 两路 HDMI 输出：① 原生 HDMI0 TX（`fde80000`，dw_hdmi_qp）② DP1（`fde60000`）→ IT6563FN → HDMI；另有 HDMI IN（`hdmirx@fdee0000`，主线无驱动）。**无 eDP/DSI 屏、无触摸** |
 | 有线网 | GMAC1（`ethernet@fe1c0000`），RGMII-RXID，外置 RTL8211F @MDIO1，1 Gbps（Armbian 接口名 `end0`） |
 | 无线 | AP6275P（BCM43752A2，PCIe `pcie2x1l0`，GPIO0_C4 供电使能 / GPIO1_B4 复位）+ 蓝牙（UART9） |
-| 音频 | ES8388 @ i2c7（+ HDMI0/DP0/DP1/HDMI-IN 声卡） |
+| 音频 | ES8388 @ i2c7 + 两路 HDMI OUT 音频（HDMI0 `card0` I2S5→dw-hdmi-qp；DP1 `card2` SPDIF5→dw-dp），两路均实测可用 |
 | 电源 | RK806（SPI2）+ RK8602/RK8603（i2c0），共 49 路 regulator；cpufreq/thermal 正常 |
 | 其它 | RTC HYM8563 @ i2c6；加速度计 mxc6655xa @ i2c1；HUSB311 Type-C CC/PD @ i2c6 0x4e；ADC 按键；eMMC；USB3.1 Hub（`usb_host1_xhci`）；门铃/键鼠 HID |
 | M.2 B-key | 原厂配 5G 模块，插槽走 PCIe2.0 x1（`pcie2x1l2`，与 SATA0 共用 `combphy0_ps`）；实测 NGFF SATA SSD 不识别（不走 SATA0） |
@@ -72,13 +73,14 @@ U-Boot 2026.07 板级文件、Armbian rootfs 定制层与整包镜像制作说�
 ## 当前状态（简要）
 
 - **启动**：自编 U-Boot 2026.07 + Linux 7.3.6-edge-rockchip64（Armbian 26.11.3 resolute / GNOME），从 eMMC 正常启动
-- **已通**：两路 HDMI 输出（1920×1080）、GPU panthor（+ PanVK Vulkan 1.4，Mesa 26.2.4）、eMMC HS400、有线千兆 + WiFi + 蓝牙、
+- **已通**：两路 HDMI 输出（1920×1080）及**两路 HDMI OUT 音频**（手动脚本切换默认输出，见 [docs/HDMI-OUT-AUDIO.md](docs/HDMI-OUT-AUDIO.md)）、
+  GPU panthor（+ PanVK Vulkan 1.4，Mesa 26.2.4）、eMMC HS400、有线千兆 + WiFi + 蓝牙、
   音频 ES8388、RTC、加速度计、49 路 regulator、cpufreq/thermal、USB-A（USB3.1 Hub）、Type-C USB2、键鼠 HID
 - **未完成/已知问题**：HDMI IN（无主线 rk3588-hdmirx 驱动）、Type-C USB3（HUSB311 无主线驱动 + SS 通路仍 RxDetect）、
   M.2 B-key（当前 DTS 为 SATA 模式；测 PCIe 需要正确 GPIO3_PD1 复位，之前试错导致挂死已回滚）、
   USB AX88179A 网卡（被 cdc_ncm 占用 NO-CARRIER，未使用可忽略）
 - **收尾项已完成**：首次开机向导已还原（`.not_logged_in_yet` 流程）、已安装 `mesa-vulkan-drivers`（PanVK 可用）、
-  已卸载原厂 Really 镜像残留的 `gpsd-clients`（xgps / xgpsspeed 等）
+  已卸载预装镜像中不需要的 `gpsd-clients`（xgps / xgpsspeed 等）、两路 HDMI OUT 音频已修通并以手动脚本切换默认输出
 - **整包固件 img**：已制作 8.02 GiB 单文件可启动镜像（见 `armbian/README.md`，不入库）
 
 逐项状态、证据与后续见 [docs/STATUS.md](docs/STATUS.md)。
@@ -104,9 +106,9 @@ BootROM → MiniLoader（厂商 loader，Maskrom 刷写用）
 | 组件 | 版本 / 来源 |
 | --- | --- |
 | U-Boot | mainline v2026.07（commit `ece349ade2973e220f524ce59e59711cc919263f`），`2026.07_armbian-2026.07-bh1002` |
-| ATF / DDR | rkbin BL31 v1.48；DDR `rk3588_ddr_lp4_2112MHz_lp5_2400MHz_v1.20_20250926.bin`（与 Really TVI2340R 机对齐） |
+| ATF / DDR | rkbin BL31 v1.48；DDR `rk3588_ddr_lp4_2112MHz_lp5_2400MHz_v1.20_20250926.bin` |
 | 内核 | Linux 7.3.6 mainline（`7.3.6-edge-rockchip64`），板级 dts `rk3588-bh1002.dts` |
-| rootfs | Armbian 26.11.3 resolute（Ubuntu 26.04 用户态）GNOME 桌面，源自 Armbian 官方 unofficial Really 镜像二次配置 |
+| rootfs | Armbian 26.11.3 resolute（Ubuntu 26.04 用户态）GNOME 桌面，基于 Armbian 官方 unofficial 镜像二次配置 |
 | GPU / Vulkan | panthor 内核驱动 + Mesa 26.2.4 `mesa-vulkan-drivers`（driverName=panvk） |
 | 整包 img | `bh1002-armbian-26.11.3-full.img`，8.02 GiB，sha256 `e5bb6637…`（本地 `armbian/09-rootfs/`，未入库） |
 
@@ -114,4 +116,4 @@ BootROM → MiniLoader（厂商 loader，Maskrom 刷写用）
 
 - 本仓库中的板级 dts / 脚本 / 文档为本项目整理，可自由参考复用；
 - Linux/U-Boot 源码分别遵循 GPL-2.0，Rockchip rkbin 二进制来自 armbian/rkbin；
-- 参考机器：`Junklords/rk3588_livedeck_really`（Armbian 26.11.3 / kernel 7.3.6-edge-rockchip64 / U-Boot 2026.07）。
+- 板级 DTS 与配置以 BH1002 原厂 Android runtime 设备树与 RK3588 主线参考板为事实来源，独立整理。
